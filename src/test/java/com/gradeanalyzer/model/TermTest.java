@@ -12,4 +12,11 @@ class TermTest {
 
         assertEquals("FALL-2026", term.getId());
     }
+
+    @Test
+    void GetName_PaddedName_ReturnsTrimmedName() {
+        Term term = new Term("FALL-2026", "  Fall 2026  ");
+
+        assertEquals("Fall 2026", term.getName());
+    }
 }

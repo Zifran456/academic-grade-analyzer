@@ -4,14 +4,21 @@ package com.gradeanalyzer.model;
 public class Term {
 
     private final String id;
+    private final String name;
 
     /** Creates an academic term with the supplied identifier and name. */
     public Term(String id, String name) {
         this.id = id.trim();
+        this.name = name;
     }
 
     /** Returns the term identifier. */
     public String getId() {
         return id;
+    }
+
+    /** Returns the term name. */
+    public String getName() {
+        return name;
     }
 }
