@@ -7,7 +7,7 @@ public class Term {
 
     /** Creates an academic term with the supplied identifier and name. */
     public Term(String id, String name) {
-        this.id = id;
+        this.id = id.trim();
     }
 
     /** Returns the term identifier. */
