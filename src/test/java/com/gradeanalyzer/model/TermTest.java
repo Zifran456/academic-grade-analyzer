@@ -3,6 +3,7 @@ package com.gradeanalyzer.model;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class TermTest {
 
@@ -18,5 +19,10 @@ class TermTest {
         Term term = new Term("FALL-2026", "  Fall 2026  ");
 
         assertEquals("Fall 2026", term.getName());
+    }
+
+    @Test
+    void Constructor_NullId_ThrowsIllegalArgumentException() {
+        assertThrows(IllegalArgumentException.class, () -> new Term(null, "Fall 2026"));
     }
 }
