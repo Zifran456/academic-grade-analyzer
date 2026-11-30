@@ -97,4 +97,14 @@ class GPACalculatorWhiteBoxTest {
     void RoundGpa_NonFiniteValue_ThrowsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> GPACalculator.roundGpa(Double.NaN));
     }
+
+    // Path [1, 3, 4, 5, 7, 4, 5, 6]: Valid course followed by null element (tours prime path [7, 4, 5, 6])
+    @Test
+    void Calculate_ValidCourseFollowedByNullCourse_ThrowsIllegalArgumentException() {
+        List<CourseRecord> courses = Arrays.asList(
+            new CourseRecord("ENSE 375", 85.0, 3.0),
+            null
+        );
+        assertThrows(IllegalArgumentException.class, () -> calculator.calculate(courses, policy));
+    }
 }
