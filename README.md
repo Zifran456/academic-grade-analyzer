@@ -2,69 +2,69 @@
 
 # 🎓 Academic Grade Analyzer
 
-### Your courses. Your progress. A clearer picture.
+An application for calculating credit-weighted term and cumulative GPAs and evaluating academic standing.
 
-Analyze course marks, calculate weighted GPAs, and understand academic standing.
-
-![Course: ENSE 375](https://img.shields.io/badge/Course-ENSE%20375-2563EB?style=for-the-badge)
-
-
-**University of Regina · Software Testing and Validation**
-
-[Team](#-meet-the-team) · [Overview](#-overview) · [Features](#-planned-features) · [Testing](#-built-with-testing-in-mind) 
+**ENSE 375 · Software Testing and Validation · University of Regina**
 
 </div>
 
 ---
 
-## 👥 Meet the Team
+## Overview
 
-| Zifran Chowdhury | Gabriel Sampaga | Mohammad Suhayb Hoolash |
-| :---: | :---: | :---: |
-| Team member | Team member | Team member |
+Calculating a GPA manually across courses with different credit weights is error-prone and makes it difficult to track academic standing across terms. **Academic Grade Analyzer** separates user interaction, academic records, GPA arithmetic, and policy rules into independent **Model-View-Controller (MVC)** components developed using **Test-Driven Development (TDD)** so each part can be maintained and tested in isolation.
 
+## Key Capabilities
 
-## 📘 Overview
+- **Course & Term Management:** Add, edit, and remove course records organized by academic term.
+- **Input Validation:** Reject blank course codes, out-of-range marks, and invalid credit weights before updating records.
+- **Weighted GPA Calculation:** Compute credit-weighted term and cumulative GPAs using a 5-band 4.0 grading scale.
+- **Academic Standing Evaluation:** Determine standing (`GOOD_STANDING`, `ACADEMIC_PROBATION`, `ACADEMIC_SUSPENSION`) based on term GPA, cumulative GPA, and term history.
+- **Clear Feedback:** Report results or validation errors directly to the user without relying on external services.
 
-Courses carry different credit weights, and calculating a GPA by hand can get confusing. **Academic Grade Analyzer** is designed to organize course marks and credits, calculate term and cumulative GPAs, and evaluate academic standing using documented grading rules.
+## Architecture & Tech Stack
 
-The project follows **Model-View-Controller (MVC)** architecture and **Test-Driven Development (TDD)**, with separate components for user interaction, academic data, calculations, and policy decisions.
+- **Language:** Java 17
+- **Build Tool:** Maven
+- **Testing Framework:** JUnit 5
+- **Architecture:** Model-View-Controller (MVC)
+  - `model` — `CourseRecord`, `Term`, `Transcript`, `GradeBand`, `GradingPolicy`, `GPACalculator`, `StandingRules`, `StandingPolicy`, `AnalysisResult`
+  - `controller` — `AnalyzerController`
+  - `view` — `AnalyzerView`
 
-## ✨ Planned Features
+## Getting Started
 
-| | Feature | What it does |
-| :---: | :--- | :--- |
-| 🗂️ | **Course management** | Add, edit, and remove course records within academic terms. |
-| ✅ | **Input validation** | Check course information before accepting it for analysis. |
-| 📊 | **Term GPA** | Calculate a term's GPA using course credit weights. |
-| 📈 | **Cumulative GPA** | Combine eligible courses across terms into a weighted GPA. |
-| 🎯 | **Academic standing** | Evaluate standing using the project's documented policy. |
-| 💬 | **Clear feedback** | Present results and explain invalid or incomplete input. |
+**Prerequisites:** Java 17+ and Maven.
 
+```bash
+# Clone the repository
+git clone <repository-url>
+cd <repository-folder>
 
-## 🧪 Built With Testing in Mind
+# Run the automated test suite
+mvn clean test
 
-The testing plan covers both individual components and complete user workflows:
+# Run the application
+mvn exec:java
+```
 
-- **Boundary-value and equivalence-class testing** for marks, credits, and grade bands.
-- **Decision-table testing** for academic-standing rules.
-- **State-transition testing** for course changes and history-dependent standing rules where applicable.
-- **Path and data-flow testing** for calculation and validation logic.
-- **Integration and use-case testing** for the complete analysis workflow.
+## 📄 Documentation
 
-JUnit is planned for automated component tests. Test execution results will be recorded as implementation progresses.
+| File | Description |
+| :--- | :--- |
+| [REPORT.md](REPORT.md) | Problem definition, design requirements, architectural alternatives, component breakdown, and project management. |
+| [TESTING.md](TESTING.md) | Test plan covering Path, Data Flow, Boundary Value, Equivalence Class, Decision Table, State Transition, Integration, and Use Case testing. |
 
-## 📄 Project Report
+## Team
 
-See [REPORT.md](REPORT.md) for the requirements, design alternatives, selected architecture, component responsibilities, and testing plan.
-
+- **Zifran Chowdhury**
+- **Gabriel Sampaga**
+- **Mohammad Suhayb Hoolash**
 
 ---
 
 <div align="center">
 
-**An ENSE 375 project at the University of Regina**
-
-Calculated results are estimates and do not replace official university records or academic advising.
+*Calculated GPAs and academic standing results are unofficial estimates and do not replace official University of Regina records or academic advising.*
 
 </div>
