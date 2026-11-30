@@ -1,1 +1,158 @@
-This document will contain the testing procedures as the application is developed.
+# ENSE 375 – Test Plan
+**Project:** Academic Grade Analyzer  
+**Group 3:** Zifran Chowdhury, Gabriel Sampaga, Mohammad Suhayb Hoolash  
+
+## How to Run the Tests
+Run all automated JUnit 5 tests from the project root using Maven:
+```bash
+mvn clean test
+```
+
+## Overview of Testing Methods
+
+| Testing Method | What It Tests | Test File | Status |
+| :--- | :--- | :--- | :--- |
+| **1. Path Testing** | Every route through `GPACalculator.calculate()` | `GPACalculatorWhiteBoxTest.java` | Complete |
+| **2. Data Flow Testing** | How totals are updated and used in `GPACalculator.calculate()` | `GPACalculatorWhiteBoxTest.java` | Complete |
+| **3. Boundary Value Analysis (BVA)** | Edge limits in `CourseRecord`, `GradingPolicy`, and `Term` | `CourseRecordTest.java`, `GradingPolicyTest.java`, `TermTest.java` | Partial (Model core done) |
+| **4. Equivalence Class Testing (ECT)** | Valid and invalid input groups across model classes | Same model unit test files | Partial (Model core done) |
+| **5. Decision Table Testing (DTT)** | GPA rule combinations in `StandingPolicy` | `StandingPolicyTest.java` | Pending (Teammate 2) |
+| **6. State Transition Testing** | Standing changes across terms and `Term` list changes | `StandingPolicyTest.java`, `TermTest.java` | Pending (Teammate 2) |
+| **7. Integration Testing** | `AnalyzerController` working with all Model classes | `AnalyzerIntegrationTest.java` | Pending (Teammate 3) |
+| **8. Use Case Testing** | Full user workflows in `AnalyzerView` + `AnalyzerController` | `AnalyzerUseCaseTest.java` | Pending (Teammate 3) |
+
+---
+
+## 1. Path Testing (White-Box)
+**Target Method:** `GPACalculator.calculate(List<CourseRecord> courses, GradingPolicy gradingPolicy)`  
+**Test File:** `src/test/java/com/gradeanalyzer/model/GPACalculatorWhiteBoxTest.java`
+
+Path testing checks every branch and loop route through the GPA calculation code, including error checks, an empty course list, a single course, and multiple courses.
+
+### Control Flow Graph (CFG)
+```mermaid
+flowchart TD
+    N1["1: Is courses or policy null?"]
+    N1 -- Yes --> N2(["2: Throw IllegalArgumentException"])
+    N1 -- No --> N3["3: Set weightedPointsSum = 0 and totalCredits = 0"]
+    N3 --> N4["4: Loop over each course in courses"]
+    N4 -- Next course --> N5["5: Is course null?"]
+    N4 -- Loop finished --> N8["8: Is totalCredits == 0.0?"]
+    N5 -- Yes --> N6(["6: Throw IllegalArgumentException"])
+    N5 -- No --> N7["7: Add (gradePoint * credits) and credits to totals"]
+    N7 --> N4
+    N8 -- Yes --> N9(["9: Return empty (GPA unavailable)"])
+    N8 -- No --> N10(["10: Return weightedPointsSum / totalCredits"])
+```
+
+### Tested Paths
+
+| ID | Route Through CFG | Scenario Tested | JUnit Test Method | Expected Result |
+| :---: | :--- | :--- | :--- | :--- |
+| **TP1** | `1 -> 2` | `courses` or `policy` is `null` | `Calculate_NullCoursesList_ThrowsIllegalArgumentException` | Throws `IllegalArgumentException` |
+| **TP2** | `1 -> 3 -> 4 -> 8 -> 9` | Empty course list (0 loop runs) | `Calculate_EmptyCourseList_ReturnsEmptyOptional` | Returns empty (`GPA unavailable`) |
+| **TP3** | `1 -> 3 -> 4 -> 5 -> 6` | First item in list is `null` | `Calculate_ListContainingNullCourse_ThrowsIllegalArgumentException` | Throws `IllegalArgumentException` |
+| **TP4** | `1 -> 3 -> 4 -> 5 -> 7 -> 4 -> 5 -> 6` | Valid course followed by `null` | `Calculate_ValidCourseFollowedByNullCourse_ThrowsIllegalArgumentException` | Throws `IllegalArgumentException` |
+| **TP5** | `1 -> 3 -> 4 -> 5 -> 7 -> 4 -> 8 -> 10` | Single course (1 loop run) | `Calculate_SingleCourse_ReturnsExactGradePoint` | `4.0` |
+| **TP6** | `1 -> 3 -> 4 -> (5 -> 7 -> 4)x3 -> 8 -> 10` | 3 courses with unequal credits | `Calculate_MultipleCoursesWithUnequalCredits_ReturnsWeightedAverage` | `19.5 / 9.0` (about `2.17`) |
+
+**Coverage Summary:** Every node, every branch edge, and every reachable prime path in the graph is covered by TP1–TP6. (Skipping the loop cannot reach Node 10 because `totalCredits` stays `0.0`, and running Node 7 cannot reach Node 9 because every valid course adds at least `0.5` credits.)
+
+---
+
+## 2. Data Flow Testing (White-Box)
+**Target Method:** `GPACalculator.calculate()`
+
+Data flow testing tracks our two main running totals: `weightedPointsSum` and `totalCredits`. This is to make sure every time a value is set (`def`), it reaches the place where it is read (`use`) without being lost or overwritten by mistake.
+
+### Where Each Variable Is Set and Used
+
+| Variable | Where It Is Set (`def`) | Where It Is Read (`use`) |
+| :--- | :--- | :--- |
+| `weightedPointsSum` | Node 3 (starts at `0.0`), Node 7 (updated with `+=`) | Node 7 (added to), Node 10 (divided by `totalCredits`) |
+| `totalCredits` | Node 3 (starts at `0.0`), Node 7 (updated with `+=`) | Node 7 (added to), Node 8 (checked for `== 0.0`), Node 10 (divisor) |
+
+### Def-Use Paths Tested
+
+| Variable | Path (Set -> Used) | What This Verifies | Covered By |
+| :--- | :--- | :--- | :--- |
+| `weightedPointsSum` | `3 -> 4 -> 5 -> 7` | Starting value `0.0` is used in the first course addition | TP4, TP5, TP6 |
+| `weightedPointsSum` | `7 -> 4 -> 5 -> 7` | Updated total carries over into the next loop pass | TP6 |
+| `weightedPointsSum` | `7 -> 4 -> 8 -> 10` | Final total is used in the GPA division | TP5, TP6 |
+| `totalCredits` | `3 -> 4 -> 8 -> 9` | Starting `0.0` triggers the empty-GPA check (no divide-by-zero) | TP2 |
+| `totalCredits` | `3 -> 4 -> 5 -> 7` | Starting `0.0` is used in the first course addition | TP4, TP5, TP6 |
+| `totalCredits` | `7 -> 4 -> 5 -> 7` | Updated credits carry over into the next loop pass | TP6 |
+| `totalCredits` | `7 -> 4 -> 8 -> 10` | Final credits pass the `== 0.0` check and divide the sum | TP5, TP6 |
+
+**Coverage Summary:** Every reachable variable definition, use, and def-use path is covered by TP1–TP6.
+
+---
+
+## 3. Boundary Value Analysis (BVA)
+Boundary testing checks values right at, just below, and just above each allowed limit, along with a normal middle value. Specifically, it uses Robust BVA (testing `min-`, `min`, `min+`, `nom`, `max-`, `max`, `max+`) plus grade-band cutoffs.
+
+### `CourseRecord` — Credit Weight (Allowed: `0.5` to `6.0`, step `0.1`)
+**Test File:** `CourseRecordTest.java`
+
+| Boundary Type | Test Value | Expected Result |
+| :--- | :---: | :--- |
+| Just below minimum (invalid) | `0.4` | Throws `IllegalArgumentException` |
+| Minimum | `0.5` | Accepted (`0.5`) |
+| Just above minimum | `0.6` | Accepted (`0.6`) |
+| Normal middle value | `3.0` | Accepted (`3.0`) |
+| Just below maximum | `5.9` | Accepted (`5.9`) |
+| Maximum | `6.0` | Accepted (`6.0`) |
+| Just above maximum (invalid) | `6.1` | Throws `IllegalArgumentException` |
+
+### `GradingPolicy` — Percentage Marks (Allowed: `0.00` to `100.00`, step `0.01`)
+**Test File:** `GradingPolicyTest.java`
+
+| Cutoff Tested | Test Values | Expected Grade Points / Result |
+| :--- | :--- | :--- |
+| Minimum mark (`0.00`) | `-0.01`, `0.00`, `0.01` | Exception, `0.0`, `0.0` |
+| F to D cutoff (`50.00`) | `49.99`, `50.00`, `50.01` | `0.0`, `1.0`, `1.0` |
+| D to C cutoff (`60.00`) | `59.99`, `60.00`, `60.01` | `1.0`, `2.0`, `2.0` |
+| C to B cutoff (`70.00`) | `69.99`, `70.00`, `70.01` | `2.0`, `3.0`, `3.0` |
+| B to A cutoff (`80.00`) | `79.99`, `80.00`, `80.01` | `3.0`, `4.0`, `4.0` |
+| Maximum mark (`100.00`) | `99.99`, `100.00`, `100.01` | `4.0`, `4.0`, Exception |
+
+*(Teammate 2: add `Term` index boundaries `-1`, `0`, `size - 1`, `size` here.)*
+
+---
+
+## 4. Equivalence Class Testing (ECT)
+Equivalence class testing groups inputs that should behave the same way and picks one typical value from each valid and invalid group.
+
+| Class & Input | Group ID | Input Group | Sample Value | Expected Result |
+| :--- | :---: | :--- | :---: | :--- |
+| `CourseRecord` (code) | EC1 (Valid) | Non-blank course code | `"ENSE 375"` | Stored (spaces trimmed) |
+| `CourseRecord` (code) | EC2 (Invalid) | `null`, empty, or spaces only | `""`, `"   "` | Throws `IllegalArgumentException` |
+| `CourseRecord` (credits) | EC3 (Valid) | Normal credit in `0.5`–`6.0` | `3.0` | Accepted |
+| `CourseRecord` (credits) | EC4 (Invalid) | Out of range or `NaN`/Infinity | `-3.0`, `NaN` | Throws `IllegalArgumentException` |
+| `GradingPolicy` (mark) | EC5–EC9 (Valid) | F (`<50`), D (`50–59`), C (`60–69`), B (`70–79`), A (`80–100`) | `25`, `55`, `65`, `75`, `90` | `0.0`, `1.0`, `2.0`, `3.0`, `4.0` |
+| `GradingPolicy` (mark) | EC10 (Invalid) | Below `0`, above `100`, or `NaN`/Infinity | `-25.0`, `150.0`, `NaN` | Throws `IllegalArgumentException` |
+| `GPACalculator` (list) | EC11 (Valid) | Empty list | `[]` | Returns empty (`GPA unavailable`) |
+| `GPACalculator` (list) | EC12 (Valid) | Single course | 1 course | Exact grade point of that course |
+| `GPACalculator` (list) | EC13 (Valid) | Multiple courses (mixed credits) | 3 courses | Weighted GPA |
+
+*(Teammate 2: add `Transcript` groups for 0 terms, 1 term, multiple terms, and missing term ID here.)*
+
+---
+
+## 5. Decision Table Testing (DTT)
+*(To be filled in by Teammate 2 for `StandingPolicy` using the 2.00 GPA threshold rules.)*
+
+---
+
+## 6. State Transition Testing
+*(To be filled in by Teammate 2 for `StandingPolicy` states: `GOOD_STANDING` <-> `ACADEMIC_PROBATION` -> `ACADEMIC_SUSPENSION`, and the `Term` lifecycle.)*
+
+---
+
+## 7. Integration Testing
+*(To be filled in by Teammate 3 for `AnalyzerController` working with `Transcript`, `Term`, `GPACalculator`, `GradingPolicy`, and `StandingPolicy`.)*
+
+---
+
+## 8. Use Case Testing
+*(To be filled in by Teammate 3 for `AnalyzerView` + `AnalyzerController` end-to-end user scenarios using columns: ID, Objective, Preconditions, Steps, Expected Result, Actual Result, Pass/Fail.)*
