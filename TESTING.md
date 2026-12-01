@@ -116,7 +116,19 @@ Boundary testing checks values right at, just below, and just above each allowed
 | B to A cutoff (`80.00`) | `79.99`, `80.00`, `80.01` | `3.0`, `4.0`, `4.0` |
 | Maximum mark (`100.00`) | `99.99`, `100.00`, `100.01` | `4.0`, `4.0`, Exception |
 
-*(Teammate 2: add `Term` index boundaries `-1`, `0`, `size - 1`, `size` here.)*
+### `Term` course indices
+**Test file:** `TermTest.java`
+
+The tests use two courses for the valid boundaries so the first and last indices are distinct.
+
+| Index | `replaceCourse` expected result | `removeCourse` expected result |
+| :---: | :--- | :--- |
+| `-1` | Throws `IndexOutOfBoundsException` | Throws `IndexOutOfBoundsException` |
+| `0` | Replaces the first course | Removes the first course |
+| `size - 1` | Replaces the last course | Removes the last course |
+| `size` | Throws `IndexOutOfBoundsException` | Throws `IndexOutOfBoundsException` |
+
+All eight boundary tests passed.
 
 ---
 
@@ -145,7 +157,19 @@ Equivalence class testing groups inputs that should behave the same way and pick
 ---
 
 ## 6. State Transition Testing
-*(To be filled in by Teammate 2 for `StandingPolicy` states: `GOOD_STANDING` <-> `ACADEMIC_PROBATION` -> `ACADEMIC_SUSPENSION`, and the `Term` lifecycle.)*
+### `Term` course-list lifecycle
+**Test:** `TermTest.GetCourses_CourseListLifecycle_ReturnsEachState`
+
+| Operation | Expected state | Expected contents |
+| :--- | :--- | :--- |
+| Create a term | Empty | No courses |
+| Add a course | Populated | Original course record |
+| Replace the course at index `0` | Edited | Replacement course record |
+| Remove the course at index `0` | Empty | No courses |
+
+The lifecycle test passed. It compared the course-list snapshots from all four states in order.
+
+*(To be filled in by Teammate 2 for `StandingPolicy` states: `GOOD_STANDING` <-> `ACADEMIC_PROBATION` -> `ACADEMIC_SUSPENSION`.)*
 
 ---
 
