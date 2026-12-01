@@ -35,8 +35,12 @@ public class Transcript {
         return List.copyOf(terms);
     }
 
-    /** Returns courses from all terms in this transcript. */
+    /** Returns an unmodifiable snapshot of the courses across all terms in term order. */
     public List<CourseRecord> getAllCourses() {
-        return null;
+        List<CourseRecord> courses = new ArrayList<>();
+        for (Term term : terms) {
+            courses.addAll(term.getCourses());
+        }
+        return List.copyOf(courses);
     }
 }
