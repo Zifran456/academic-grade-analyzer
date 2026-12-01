@@ -10,7 +10,7 @@ public class Transcript {
 
     /** Adds a term with the supplied ID and name. */
     public void addTerm(String id, String name) {
-        // Stub for the add-term test.
+        terms.add(new Term(id, name));
     }
 
     /** Returns an unmodifiable snapshot of the terms in this transcript. */
