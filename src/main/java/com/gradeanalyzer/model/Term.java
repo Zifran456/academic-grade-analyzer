@@ -8,8 +8,8 @@ public class Term {
 
     /** Creates an academic term with the supplied identifier and name. */
     public Term(String id, String name) {
-        if (id == null) {
-            throw new IllegalArgumentException("Term ID must not be null.");
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("Term ID must not be null or blank.");
         }
         this.id = id.trim();
         this.name = name.trim();
