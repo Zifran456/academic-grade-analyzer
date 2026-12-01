@@ -17,9 +17,17 @@ public class Transcript {
         terms.add(term);
     }
 
-    /** Finds a term by its ID. */
+    /**
+     * Finds a term by its trimmed ID.
+     *
+     * @throws IllegalArgumentException if the ID does not match a stored term
+     */
     public Term getTerm(String id) {
-        return null;
+        String termId = id == null ? null : id.trim();
+        return terms.stream()
+            .filter(term -> term.getId().equals(termId))
+            .findFirst()
+            .orElseThrow(() -> new IllegalArgumentException("Unknown term ID: " + id));
     }
 
     /** Returns an unmodifiable snapshot of the terms in this transcript. */
