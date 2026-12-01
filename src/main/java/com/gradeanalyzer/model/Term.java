@@ -42,6 +42,9 @@ public class Term {
 
     /** Replaces the course at the supplied zero-based index. */
     public void replaceCourse(int index, CourseRecord course) {
+        if (course == null) {
+            throw new IllegalArgumentException("Course must not be null.");
+        }
         courses.set(index, course);
     }
 
