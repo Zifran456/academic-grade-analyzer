@@ -11,6 +11,9 @@ public class StandingPolicy {
     /** The student is on academic probation. */
     public static final String ACADEMIC_PROBATION = "ACADEMIC_PROBATION";
 
+    /** The student is on academic suspension. */
+    public static final String ACADEMIC_SUSPENSION = "ACADEMIC_SUSPENSION";
+
     private final StandingRules rules = new StandingRules();
 
     /** Returns the standing after applying the rules to the supplied GPAs. */
@@ -22,9 +25,11 @@ public class StandingPolicy {
                 && cumulativeGPA.getAsDouble() >= threshold;
             return meetsBothThresholds ? GOOD_STANDING : ACADEMIC_PROBATION;
         }
-        if (ACADEMIC_PROBATION.equals(currentStanding)
-                && termGPA.getAsDouble() >= threshold) {
-            return cumulativeGPA.getAsDouble() >= threshold ? GOOD_STANDING : ACADEMIC_PROBATION;
+        if (ACADEMIC_PROBATION.equals(currentStanding)) {
+            if (termGPA.getAsDouble() >= threshold) {
+                return cumulativeGPA.getAsDouble() >= threshold ? GOOD_STANDING : ACADEMIC_PROBATION;
+            }
+            return ACADEMIC_SUSPENSION;
         }
         return null;
     }
