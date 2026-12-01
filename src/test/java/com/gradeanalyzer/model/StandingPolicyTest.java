@@ -143,4 +143,19 @@ class StandingPolicyTest {
 
         assertEquals(List.of("ACADEMIC_PROBATION", "GOOD_STANDING"), List.of(firstStanding, secondStanding));
     }
+
+    @Test
+    void Evaluate_EmptyTermBetweenLowGpas_PreservesProbationForNextTerm() {
+        StandingPolicy policy = new StandingPolicy();
+        Transcript transcript = new Transcript();
+        transcript.addTerm("WINTER-2026", "Winter 2026");
+        transcript.getTerm("WINTER-2026").addCourse(new CourseRecord("ENSE 271", 55.0, 3.0));
+        transcript.addTerm("SPRING-2026", "Spring 2026");
+        transcript.addTerm("FALL-2026", "Fall 2026");
+        transcript.getTerm("FALL-2026").addCourse(new CourseRecord("ENSE 375", 55.0, 3.0));
+
+        assertEquals("ACADEMIC_SUSPENSION", policy.evaluate(
+            OptionalDouble.of(1.00), OptionalDouble.of(1.00), transcript
+        ));
+    }
 }
