@@ -43,8 +43,21 @@ public final class AnalysisResult {
         return standing;
     }
 
-    /** Returns a text summary of the analysis. */
+    /** Returns a text summary of the GPAs, credit totals, and academic standing. */
     public String getSummary() {
-        return "";
-}
+        return String.format(Locale.ROOT,
+            "Term GPA: %s%nCumulative GPA: %s%nTerm credits: %s%n"
+                + "Cumulative credits: %s%nAcademic standing: %s",
+            formatGpa(termGPA), formatGpa(cumulativeGPA),
+            termCredits, cumulativeCredits, standing);
+    }
+
+    private static String formatGpa(OptionalDouble gpa) {
+        if (gpa.isEmpty()) {
+            return "GPA unavailable";
+        }
+
+        return String.format(Locale.ROOT, "%.2f",
+            GPACalculator.roundGpa(gpa.getAsDouble()));
+    }
 }
