@@ -2,6 +2,7 @@ package com.gradeanalyzer.model;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
 import java.util.OptionalDouble;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -126,5 +127,20 @@ class StandingPolicyTest {
         assertEquals("ACADEMIC_SUSPENSION", policy.evaluate(
             OptionalDouble.of(4.00), OptionalDouble.of(2.00), transcript
         ));
+    }
+
+    @Test
+    void Evaluate_ProbationFollowedByImprovedGpas_ReturnsToGoodStanding() {
+        StandingPolicy policy = new StandingPolicy();
+        Transcript transcript = new Transcript();
+        transcript.addTerm("WINTER-2026", "Winter 2026");
+        transcript.getTerm("WINTER-2026").addCourse(new CourseRecord("ENSE 271", 55.0, 3.0));
+        String firstStanding = policy.evaluate(OptionalDouble.of(1.00), OptionalDouble.of(1.00), transcript);
+
+        transcript.addTerm("FALL-2026", "Fall 2026");
+        transcript.getTerm("FALL-2026").addCourse(new CourseRecord("ENSE 375", 85.0, 3.0));
+        String secondStanding = policy.evaluate(OptionalDouble.of(4.00), OptionalDouble.of(2.50), transcript);
+
+        assertEquals(List.of("ACADEMIC_PROBATION", "GOOD_STANDING"), List.of(firstStanding, secondStanding));
     }
 }
