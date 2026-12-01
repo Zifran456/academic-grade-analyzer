@@ -139,4 +139,18 @@ class TermTest {
 
         assertEquals(List.of(second), term.getCourses());
     }
+
+    @Test
+    void RemoveCourse_LastIndex_RemovesLastCourse() {
+        Term term = new Term("FALL-2026", "Fall 2026");
+        CourseRecord first = new CourseRecord("ENSE 375", 85.0, 3.0);
+        CourseRecord last = new CourseRecord("ENSE 374", 80.0, 3.0);
+        term.addCourse(first);
+        term.addCourse(last);
+        int lastIndex = term.getCourses().size() - 1;
+
+        term.removeCourse(lastIndex);
+
+        assertEquals(List.of(first), term.getCourses());
+    }
 }
