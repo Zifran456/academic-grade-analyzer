@@ -61,4 +61,11 @@ class TermTest {
 
         assertEquals(List.of(first, second), term.getCourses());
     }
+
+    @Test
+    void AddCourse_NullCourse_ThrowsIllegalArgumentException() {
+        Term term = new Term("FALL-2026", "Fall 2026");
+
+        assertThrows(IllegalArgumentException.class, () -> term.addCourse(null));
+    }
 }
