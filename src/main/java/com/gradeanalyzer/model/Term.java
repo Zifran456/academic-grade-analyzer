@@ -11,6 +11,9 @@ public class Term {
         if (id == null || id.isBlank()) {
             throw new IllegalArgumentException("Term ID must not be null or blank.");
         }
+        if (name == null) {
+            throw new IllegalArgumentException("Term name must not be null.");
+        }
         this.id = id.trim();
         this.name = name.trim();
     }
