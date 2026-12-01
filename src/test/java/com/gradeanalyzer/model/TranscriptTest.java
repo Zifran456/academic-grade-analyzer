@@ -59,4 +59,11 @@ class TranscriptTest {
 
         assertThrows(IllegalArgumentException.class, () -> transcript.addTerm("   ", "Fall 2026"));
     }
+
+    @Test
+    void AddTerm_NullName_ThrowsIllegalArgumentException() {
+        Transcript transcript = new Transcript();
+
+        assertThrows(IllegalArgumentException.class, () -> transcript.addTerm("FALL-2026", null));
+    }
 }
