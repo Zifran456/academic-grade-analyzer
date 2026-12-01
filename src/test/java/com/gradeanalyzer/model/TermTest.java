@@ -170,4 +170,19 @@ class TermTest {
 
         assertThrows(IndexOutOfBoundsException.class, () -> term.removeCourse(index));
     }
+
+    @Test
+    void ReplaceCourse_RejectedNullCourse_PreservesOriginalCourse() {
+        Term term = new Term("FALL-2026", "Fall 2026");
+        CourseRecord original = new CourseRecord("ENSE 375", 85.0, 3.0);
+        term.addCourse(original);
+
+        try {
+            term.replaceCourse(0, null);
+        } catch (IllegalArgumentException expected) {
+            // The null-course test covers the exception. This test checks the stored record.
+        }
+
+        assertEquals(List.of(original), term.getCourses());
+    }
 }
