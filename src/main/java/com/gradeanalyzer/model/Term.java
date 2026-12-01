@@ -48,6 +48,11 @@ public class Term {
         courses.set(index, course);
     }
 
+    /** Removes the course at the supplied zero-based index. */
+    public void removeCourse(int index) {
+        // Stub for the removal test.
+    }
+
     /** Returns an unmodifiable snapshot of the courses in this term. */
     public List<CourseRecord> getCourses() {
         return List.copyOf(courses);

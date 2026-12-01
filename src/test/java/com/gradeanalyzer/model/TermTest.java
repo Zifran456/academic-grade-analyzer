@@ -126,4 +126,17 @@ class TermTest {
 
         assertThrows(IllegalArgumentException.class, () -> term.replaceCourse(0, null));
     }
+
+    @Test
+    void RemoveCourse_IndexZero_RemovesFirstCourse() {
+        Term term = new Term("FALL-2026", "Fall 2026");
+        CourseRecord first = new CourseRecord("ENSE 375", 85.0, 3.0);
+        CourseRecord second = new CourseRecord("ENSE 374", 80.0, 3.0);
+        term.addCourse(first);
+        term.addCourse(second);
+
+        term.removeCourse(0);
+
+        assertEquals(List.of(second), term.getCourses());
+    }
 }
