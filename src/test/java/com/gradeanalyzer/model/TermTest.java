@@ -107,4 +107,15 @@ class TermTest {
 
         assertThrows(IndexOutOfBoundsException.class, () -> term.replaceCourse(-1, replacement));
     }
+
+    @Test
+    void ReplaceCourse_IndexAtSize_ThrowsIndexOutOfBoundsException() {
+        Term term = new Term("FALL-2026", "Fall 2026");
+        CourseRecord first = new CourseRecord("ENSE 375", 85.0, 3.0);
+        CourseRecord replacement = new CourseRecord("ENSE 375", 90.0, 3.0);
+        term.addCourse(first);
+        int index = term.getCourses().size();
+
+        assertThrows(IndexOutOfBoundsException.class, () -> term.replaceCourse(index, replacement));
+    }
 }
