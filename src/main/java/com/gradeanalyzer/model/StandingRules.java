@@ -7,12 +7,12 @@ public final class StandingRules {
 
     /** Creates rules with a minimum GPA of 2.00 for good standing. */
     public StandingRules() {
-        minGoodStandingGpa = 2.00;
+        this(2.00);
     }
 
     /** Creates rules with the supplied minimum GPA for good standing. */
     public StandingRules(double minGoodStandingGpa) {
-        this();
+        this.minGoodStandingGpa = minGoodStandingGpa;
     }
 
     /** Returns the minimum GPA for good standing. */
