@@ -30,4 +30,9 @@ class TermTest {
     void Constructor_BlankId_ThrowsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> new Term("   ", "Fall 2026"));
     }
+
+    @Test
+    void Constructor_NullName_ThrowsIllegalArgumentException() {
+        assertThrows(IllegalArgumentException.class, () -> new Term("FALL-2026", null));
+    }
 }
