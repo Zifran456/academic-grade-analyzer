@@ -30,4 +30,13 @@ class StandingPolicyTest {
             "GOOD_STANDING", OptionalDouble.of(2.00), OptionalDouble.of(2.00)
         ));
     }
+
+    @Test
+    void EvaluateNextStanding_GoodStandingWithLowCumulativeGpa_MovesToProbation() {
+        StandingPolicy policy = new StandingPolicy();
+
+        assertEquals("ACADEMIC_PROBATION", policy.evaluateNextStanding(
+            "GOOD_STANDING", OptionalDouble.of(2.01), OptionalDouble.of(1.99)
+        ));
+    }
 }
