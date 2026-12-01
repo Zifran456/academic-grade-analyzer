@@ -83,4 +83,12 @@ class TranscriptTest {
 
         assertSame(storedTerm, transcript.getTerm("  FALL-2026  "));
     }
+
+    @Test
+    void GetTerm_UnknownId_ThrowsIllegalArgumentException() {
+        Transcript transcript = new Transcript();
+        transcript.addTerm("FALL-2026", "Fall 2026");
+
+        assertThrows(IllegalArgumentException.class, () -> transcript.getTerm("WINTER-2027"));
+    }
 }
