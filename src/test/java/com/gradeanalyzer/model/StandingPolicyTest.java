@@ -171,4 +171,16 @@ class StandingPolicyTest {
             OptionalDouble.empty(), OptionalDouble.of(4.00), transcript
         ));
     }
+
+    @Test
+    void Evaluate_MissingRequestedCumulativeGpa_ReturnsStandingUnavailable() {
+        StandingPolicy policy = new StandingPolicy();
+        Transcript transcript = new Transcript();
+        transcript.addTerm("FALL-2026", "Fall 2026");
+        transcript.getTerm("FALL-2026").addCourse(new CourseRecord("ENSE 375", 85.0, 3.0));
+
+        assertEquals("STANDING_UNAVAILABLE", policy.evaluate(
+            OptionalDouble.of(4.00), OptionalDouble.empty(), transcript
+        ));
+    }
 }
