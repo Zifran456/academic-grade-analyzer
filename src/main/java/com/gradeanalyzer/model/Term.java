@@ -40,6 +40,11 @@ public class Term {
         courses.add(course);
     }
 
+    /** Replaces the course at the supplied zero-based index. */
+    public void replaceCourse(int index, CourseRecord course) {
+        // Stub for the replacement test.
+    }
+
     /** Returns an unmodifiable snapshot of the courses in this term. */
     public List<CourseRecord> getCourses() {
         return List.copyOf(courses);

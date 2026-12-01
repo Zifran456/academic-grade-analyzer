@@ -68,4 +68,18 @@ class TermTest {
 
         assertThrows(IllegalArgumentException.class, () -> term.addCourse(null));
     }
+
+    @Test
+    void ReplaceCourse_IndexZero_ReplacesFirstCourse() {
+        Term term = new Term("FALL-2026", "Fall 2026");
+        CourseRecord first = new CourseRecord("ENSE 375", 85.0, 3.0);
+        CourseRecord second = new CourseRecord("ENSE 374", 80.0, 3.0);
+        CourseRecord replacement = new CourseRecord("ENSE 375", 90.0, 3.0);
+        term.addCourse(first);
+        term.addCourse(second);
+
+        term.replaceCourse(0, replacement);
+
+        assertEquals(List.of(replacement, second), term.getCourses());
+    }
 }
