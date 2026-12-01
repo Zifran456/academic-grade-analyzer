@@ -146,8 +146,18 @@ Equivalence class testing groups inputs that should behave the same way and pick
 | `GPACalculator` (list) | EC11 (Valid) | Empty list | `[]` | Returns empty (`GPA unavailable`) |
 | `GPACalculator` (list) | EC12 (Valid) | Single course | 1 course | Exact grade point of that course |
 | `GPACalculator` (list) | EC13 (Valid) | Multiple courses (mixed credits) | 3 courses | Weighted GPA |
+| `Transcript.getTerms()` | EC14 (Valid) | Zero terms | New transcript | Returns an empty list |
+| `Transcript.getTerms()` | EC15 (Valid) | One term | `FALL-2026` | Returns that term |
+| `Transcript.getTerms()` | EC16 (Valid) | Multiple terms added in chronological order | `WINTER-2026`, `FALL-2026` | Returns them in the order they were added |
+| `Transcript.addTerm()` | EC17 (Invalid) | Duplicate ID after trimming | `"  FALL-2026  "` after `"FALL-2026"` | Throws `IllegalArgumentException` |
+| `Transcript.addTerm()` | EC18 (Invalid) | Null or blank ID or name | `null`, `"   "` | Throws `IllegalArgumentException` |
+| `Transcript.getTerm()` | EC19 (Valid) | Existing ID with surrounding spaces | `"  FALL-2026  "` | Returns the stored term |
+| `Transcript.getTerm()` | EC20 (Invalid) | ID has no matching term | `WINTER-2027` | Throws `IllegalArgumentException` |
+| `Transcript.getAllCourses()` | EC21 (Valid) | Zero terms | New transcript | Returns an empty list |
+| `Transcript.getAllCourses()` | EC22 (Valid) | Multiple terms, including an empty term | Two courses in winter, none in spring, one in fall | Returns all three courses in term and course order |
+| `Transcript` list getters | EC23 (Invalid) | Caller attempts to remove an item from a returned list | `remove(0)` on either returned list | Throws `UnsupportedOperationException` |
 
-*(Teammate 2: add `Transcript` groups for 0 terms, 1 term, multiple terms, and missing term ID here.)*
+All 14 cases in `TranscriptTest.java` passed.
 
 ---
 
