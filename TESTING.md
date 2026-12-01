@@ -16,8 +16,8 @@ mvn clean test
 | **2. Data Flow Testing** | How totals are updated and used in `GPACalculator.calculate()` | `GPACalculatorWhiteBoxTest.java` | Complete |
 | **3. Boundary Value Analysis (BVA)** | Edge limits in `CourseRecord`, `GradingPolicy`, and `Term` | `CourseRecordTest.java`, `GradingPolicyTest.java`, `TermTest.java` | Partial (Model core done) |
 | **4. Equivalence Class Testing (ECT)** | Valid and invalid input groups across model classes | Same model unit test files | Partial (Model core done) |
-| **5. Decision Table Testing (DTT)** | GPA rule combinations in `StandingPolicy` | `StandingPolicyTest.java` | Pending (Teammate 2) |
-| **6. State Transition Testing** | Standing changes across terms and `Term` list changes | `StandingPolicyTest.java`, `TermTest.java` | Pending (Teammate 2) |
+| **5. Decision Table Testing (DTT)** | GPA rule combinations in `StandingPolicy` | `StandingPolicyTest.java` | Complete |
+| **6. State Transition Testing** | Standing changes across terms and `Term` list changes | `StandingPolicyTest.java`, `TermTest.java` | Complete |
 | **7. Integration Testing** | `AnalyzerController` working with all Model classes | `AnalyzerIntegrationTest.java` | Pending (Teammate 3) |
 | **8. Use Case Testing** | Full user workflows in `AnalyzerView` + `AnalyzerController` | `AnalyzerUseCaseTest.java` | Pending (Teammate 3) |
 
@@ -162,7 +162,22 @@ All 14 cases in `TranscriptTest.java` passed.
 ---
 
 ## 5. Decision Table Testing (DTT)
-*(To be filled in by Teammate 2 for `StandingPolicy` using the 2.00 GPA threshold rules.)*
+**Test file:** `StandingPolicyTest.java`
+
+A GPA of **2.00** meets the threshold. The decision-table tests use **1.99**, **2.00**, and **2.01** to check the values immediately below, at, and above it. The table applies when both GPAs are available.
+
+| Current standing | Term GPA meets threshold | Cumulative GPA meets threshold | Expected standing | Test term GPA | Test cumulative GPA |
+| :--- | :---: | :---: | :--- | :---: | :---: |
+| `GOOD_STANDING` | Yes | Yes | `GOOD_STANDING` | 2.00 | 2.00 |
+| `GOOD_STANDING` | Yes | No | `ACADEMIC_PROBATION` | 2.01 | 1.99 |
+| `GOOD_STANDING` | No | Yes | `ACADEMIC_PROBATION` | 1.99 | 2.01 |
+| `GOOD_STANDING` | No | No | `ACADEMIC_PROBATION` | 1.99 | 1.99 |
+| `ACADEMIC_PROBATION` | Yes | Yes | `GOOD_STANDING` | 2.00 | 2.01 |
+| `ACADEMIC_PROBATION` | Yes | No | `ACADEMIC_PROBATION` | 2.01 | 1.99 |
+| `ACADEMIC_PROBATION` | No | Either | `ACADEMIC_SUSPENSION` | 1.99 | 2.01 |
+| `ACADEMIC_SUSPENSION` | Either | Either | `ACADEMIC_SUSPENSION` | 2.01 | 2.01 |
+
+All eight decision-table tests passed. Separate tests verified that a missing term GPA or cumulative GPA returns `STANDING_UNAVAILABLE` in both `evaluateNextStanding()` and `evaluate()`.
 
 ---
 
@@ -179,7 +194,18 @@ All 14 cases in `TranscriptTest.java` passed.
 
 The lifecycle test passed. It compared the course-list snapshots from all four states in order.
 
-*(To be filled in by Teammate 2 for `StandingPolicy` states: `GOOD_STANDING` <-> `ACADEMIC_PROBATION` -> `ACADEMIC_SUSPENSION`.)*
+### `StandingPolicy` across terms
+**Test file:** `StandingPolicyTest.java`
+
+The policy starts in `GOOD_STANDING` and uses each graded term's GPA and the cumulative GPA through that term to decide the next standing.
+
+| Scenario | Term GPAs in order | Standing path | Verified result |
+| :--- | :--- | :--- | :--- |
+| Recovery from probation | 1.00, 4.00 | Good standing → probation → good standing | Probation after the first term and good standing after the second |
+| Suspension persists after improvement | 1.00, 1.00, 4.00 | Good standing → probation → suspension → suspension | Suspension after the third term, even though the final cumulative GPA is 2.00 |
+| Empty historical term preserves probation | 1.00, empty, 1.00 | Good standing → probation → probation → suspension | Suspension after the final low-GPA term |
+
+All three history tests passed.
 
 ---
 
