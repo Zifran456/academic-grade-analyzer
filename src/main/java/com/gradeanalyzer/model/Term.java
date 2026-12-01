@@ -1,5 +1,6 @@
 package com.gradeanalyzer.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /** Represents an academic term. */
@@ -7,6 +8,7 @@ public class Term {
 
     private final String id;
     private final String name;
+    private final List<CourseRecord> courses = new ArrayList<>();
 
     /** Creates an academic term with the supplied identifier and name. */
     public Term(String id, String name) {
@@ -30,8 +32,8 @@ public class Term {
         return name;
     }
 
-    /** Returns the courses in this term. */
+    /** Returns an unmodifiable snapshot of the courses in this term. */
     public List<CourseRecord> getCourses() {
-        return null;
+        return List.copyOf(courses);
     }
 }
