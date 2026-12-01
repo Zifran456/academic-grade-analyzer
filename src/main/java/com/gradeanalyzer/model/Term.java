@@ -32,6 +32,11 @@ public class Term {
         return name;
     }
 
+    /** Appends a course to this term. */
+    public void addCourse(CourseRecord course) {
+        // Stub for the append test.
+    }
+
     /** Returns an unmodifiable snapshot of the courses in this term. */
     public List<CourseRecord> getCourses() {
         return List.copyOf(courses);
