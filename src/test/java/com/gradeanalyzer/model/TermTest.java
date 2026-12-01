@@ -185,4 +185,13 @@ class TermTest {
 
         assertEquals(List.of(original), term.getCourses());
     }
+
+    @Test
+    void GetCourses_ModifyReturnedList_ThrowsUnsupportedOperationException() {
+        Term term = new Term("FALL-2026", "Fall 2026");
+        term.addCourse(new CourseRecord("ENSE 375", 85.0, 3.0));
+        List<CourseRecord> courses = term.getCourses();
+
+        assertThrows(UnsupportedOperationException.class, () -> courses.remove(0));
+    }
 }
