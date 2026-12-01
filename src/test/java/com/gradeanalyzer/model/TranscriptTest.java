@@ -23,4 +23,16 @@ class TranscriptTest {
 
         assertEquals(List.of("FALL-2026"), transcript.getTerms().stream().map(Term::getId).toList());
     }
+
+    @Test
+    void GetTerms_MultipleTerms_ReturnsTermsInAddedOrder() {
+        Transcript transcript = new Transcript();
+        transcript.addTerm("WINTER-2026", "Winter 2026");
+        transcript.addTerm("FALL-2026", "Fall 2026");
+
+        assertEquals(
+            List.of("WINTER-2026", "FALL-2026"),
+            transcript.getTerms().stream().map(Term::getId).toList()
+        );
+    }
 }
