@@ -16,8 +16,8 @@ mvn clean test
 | **2. Data Flow Testing** | How totals are updated and used in `GPACalculator.calculate()` | `GPACalculatorWhiteBoxTest.java` | Complete |
 | **3. Boundary Value Analysis (BVA)** | Edge limits in `CourseRecord`, `GradingPolicy`, and `Term` | `CourseRecordTest.java`, `GradingPolicyTest.java`, `TermTest.java` | Partial (Model core done) |
 | **4. Equivalence Class Testing (ECT)** | Valid and invalid input groups across model classes | Same model unit test files | Partial (Model core done) |
-| **5. Decision Table Testing (DTT)** | GPA rule combinations in `StandingPolicy` | `StandingPolicyTest.java` | Pending (Teammate 2) |
-| **6. State Transition Testing** | Standing changes across terms and `Term` list changes | `StandingPolicyTest.java`, `TermTest.java` | Pending (Teammate 2) |
+| **5. Decision Table Testing (DTT)** | GPA rule combinations in `StandingPolicy` | `StandingPolicyTest.java` | Complete |
+| **6. State Transition Testing** | Standing changes across terms and `Term` list changes | `StandingPolicyTest.java`, `TermTest.java` | Complete |
 | **7. Integration Testing** | `AnalyzerController` working with all Model classes | `AnalyzerIntegrationTest.java` | Pending (Teammate 3) |
 | **8. Use Case Testing** | Full user workflows in `AnalyzerView` + `AnalyzerController` | `AnalyzerUseCaseTest.java` | Pending (Teammate 3) |
 
@@ -116,7 +116,19 @@ Boundary testing checks values right at, just below, and just above each allowed
 | B to A cutoff (`80.00`) | `79.99`, `80.00`, `80.01` | `3.0`, `4.0`, `4.0` |
 | Maximum mark (`100.00`) | `99.99`, `100.00`, `100.01` | `4.0`, `4.0`, Exception |
 
-*(Teammate 2: add `Term` index boundaries `-1`, `0`, `size - 1`, `size` here.)*
+### `Term` course indices
+**Test file:** `TermTest.java`
+
+The tests use two courses for the valid boundaries so the first and last indices are distinct.
+
+| Index | `replaceCourse` expected result | `removeCourse` expected result |
+| :---: | :--- | :--- |
+| `-1` | Throws `IndexOutOfBoundsException` | Throws `IndexOutOfBoundsException` |
+| `0` | Replaces the first course | Removes the first course |
+| `size - 1` | Replaces the last course | Removes the last course |
+| `size` | Throws `IndexOutOfBoundsException` | Throws `IndexOutOfBoundsException` |
+
+All eight boundary tests passed.
 
 ---
 
@@ -134,18 +146,66 @@ Equivalence class testing groups inputs that should behave the same way and pick
 | `GPACalculator` (list) | EC11 (Valid) | Empty list | `[]` | Returns empty (`GPA unavailable`) |
 | `GPACalculator` (list) | EC12 (Valid) | Single course | 1 course | Exact grade point of that course |
 | `GPACalculator` (list) | EC13 (Valid) | Multiple courses (mixed credits) | 3 courses | Weighted GPA |
+| `Transcript.getTerms()` | EC14 (Valid) | Zero terms | New transcript | Returns an empty list |
+| `Transcript.getTerms()` | EC15 (Valid) | One term | `FALL-2026` | Returns that term |
+| `Transcript.getTerms()` | EC16 (Valid) | Multiple terms added in chronological order | `WINTER-2026`, `FALL-2026` | Returns them in the order they were added |
+| `Transcript.addTerm()` | EC17 (Invalid) | Duplicate ID after trimming | `"  FALL-2026  "` after `"FALL-2026"` | Throws `IllegalArgumentException` |
+| `Transcript.addTerm()` | EC18 (Invalid) | Null or blank ID or name | `null`, `"   "` | Throws `IllegalArgumentException` |
+| `Transcript.getTerm()` | EC19 (Valid) | Existing ID with surrounding spaces | `"  FALL-2026  "` | Returns the stored term |
+| `Transcript.getTerm()` | EC20 (Invalid) | ID has no matching term | `WINTER-2027` | Throws `IllegalArgumentException` |
+| `Transcript.getAllCourses()` | EC21 (Valid) | Zero terms | New transcript | Returns an empty list |
+| `Transcript.getAllCourses()` | EC22 (Valid) | Multiple terms, including an empty term | Two courses in winter, none in spring, one in fall | Returns all three courses in term and course order |
+| `Transcript` list getters | EC23 (Invalid) | Caller attempts to remove an item from a returned list | `remove(0)` on either returned list | Throws `UnsupportedOperationException` |
 
-*(Teammate 2: add `Transcript` groups for 0 terms, 1 term, multiple terms, and missing term ID here.)*
+All 14 cases in `TranscriptTest.java` passed.
 
 ---
 
 ## 5. Decision Table Testing (DTT)
-*(To be filled in by Teammate 2 for `StandingPolicy` using the 2.00 GPA threshold rules.)*
+**Test file:** `StandingPolicyTest.java`
+
+A GPA of **2.00** meets the threshold. The decision-table tests use **1.99**, **2.00**, and **2.01** to check the values immediately below, at, and above it. The table applies when both GPAs are available.
+
+| Current standing | Term GPA meets threshold | Cumulative GPA meets threshold | Expected standing | Test term GPA | Test cumulative GPA |
+| :--- | :---: | :---: | :--- | :---: | :---: |
+| `GOOD_STANDING` | Yes | Yes | `GOOD_STANDING` | 2.00 | 2.00 |
+| `GOOD_STANDING` | Yes | No | `ACADEMIC_PROBATION` | 2.01 | 1.99 |
+| `GOOD_STANDING` | No | Yes | `ACADEMIC_PROBATION` | 1.99 | 2.01 |
+| `GOOD_STANDING` | No | No | `ACADEMIC_PROBATION` | 1.99 | 1.99 |
+| `ACADEMIC_PROBATION` | Yes | Yes | `GOOD_STANDING` | 2.00 | 2.01 |
+| `ACADEMIC_PROBATION` | Yes | No | `ACADEMIC_PROBATION` | 2.01 | 1.99 |
+| `ACADEMIC_PROBATION` | No | Either | `ACADEMIC_SUSPENSION` | 1.99 | 2.01 |
+| `ACADEMIC_SUSPENSION` | Either | Either | `ACADEMIC_SUSPENSION` | 2.01 | 2.01 |
+
+All eight decision-table tests passed. Separate tests verified that a missing term GPA or cumulative GPA returns `STANDING_UNAVAILABLE` in both `evaluateNextStanding()` and `evaluate()`.
 
 ---
 
 ## 6. State Transition Testing
-*(To be filled in by Teammate 2 for `StandingPolicy` states: `GOOD_STANDING` <-> `ACADEMIC_PROBATION` -> `ACADEMIC_SUSPENSION`, and the `Term` lifecycle.)*
+### `Term` course-list lifecycle
+**Test:** `TermTest.GetCourses_CourseListLifecycle_ReturnsEachState`
+
+| Operation | Expected state | Expected contents |
+| :--- | :--- | :--- |
+| Create a term | Empty | No courses |
+| Add a course | Populated | Original course record |
+| Replace the course at index `0` | Edited | Replacement course record |
+| Remove the course at index `0` | Empty | No courses |
+
+The lifecycle test passed. It compared the course-list snapshots from all four states in order.
+
+### `StandingPolicy` across terms
+**Test file:** `StandingPolicyTest.java`
+
+The policy starts in `GOOD_STANDING` and uses each graded term's GPA and the cumulative GPA through that term to decide the next standing.
+
+| Scenario | Term GPAs in order | Standing path | Verified result |
+| :--- | :--- | :--- | :--- |
+| Recovery from probation | 1.00, 4.00 | Good standing → probation → good standing | Probation after the first term and good standing after the second |
+| Suspension persists after improvement | 1.00, 1.00, 4.00 | Good standing → probation → suspension → suspension | Suspension after the third term, even though the final cumulative GPA is 2.00 |
+| Empty historical term preserves probation | 1.00, empty, 1.00 | Good standing → probation → probation → suspension | Suspension after the final low-GPA term |
+
+All three history tests passed.
 
 ---
 
