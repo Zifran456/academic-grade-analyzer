@@ -50,7 +50,7 @@ public class Term {
 
     /** Removes the course at the supplied zero-based index. */
     public void removeCourse(int index) {
-        // Stub for the removal test.
+        courses.remove(index);
     }
 
     /** Returns an unmodifiable snapshot of the courses in this term. */
