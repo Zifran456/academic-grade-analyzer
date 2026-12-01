@@ -171,4 +171,17 @@ All nine integration tests passed.
 ---
 
 ## 8. Use Case Testing
-*(To be filled in by Teammate 3 for `AnalyzerView` + `AnalyzerController` end-to-end user scenarios using columns: ID, Objective, Preconditions, Steps, Expected Result, Actual Result, Pass/Fail.)*
+**Test file:** `AnalyzerUseCaseTest.java`
+
+The use-case tests run the console menu with a real `AnalyzerController`. Each test supplies simulated keyboard input through a `ByteArrayInputStream` and captures the console output through a `ByteArrayOutputStream`. The tests check the displayed output or the resulting controller state, depending on the scenario.
+
+| ID | Objective | Preconditions | Steps | Expected Result | Actual Result | Pass/Fail |
+| :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| UC1 | Add and analyze a course through the menu | New controller with no terms | Add `FALL`, add `ENSE375` with a mark of `85` and `3` credits, then analyze `FALL` | Console output contains `4.00` | Console output contained `4.00` | Pass |
+| UC2 | Edit a course through the menu | `FALL` contains `ENSE375` with a mark of `85` and `3` credits | Edit course index `0` to a mark of `65`, then check the term GPA through the controller | Term GPA is `2.00` | Controller returned a term GPA of `2.00` | Pass |
+| UC3 | Remove the last course and analyze the term | `FALL` contains one course | Remove course index `0`, then analyze `FALL` | Console output contains `GPA unavailable` | Console output contained `GPA unavailable` | Pass |
+| UC4 | Handle a nonnumeric mark | `FALL` exists | Start adding `STAT251` and enter `abc` for the mark | Console prints `Error: Mark must be a number.` | Console printed the expected message | Pass |
+| UC5 | Continue using the menu after an invalid mark | `FALL` contains `ENSE375` with a mark of `85` and `3` credits | Attempt to add `STAT251` with a mark of `101` and `3` credits, then analyze `FALL` | The next analysis runs and the output contains `4.00` | The next analysis ran and the output contained `4.00` | Pass |
+| UC6 | Handle a request to analyze a missing term | New controller with no terms | Choose Analyze Term and enter `MISSING` | Console output contains `Error:` | Console output contained `Error:` | Pass |
+
+All six use-case tests passed. The full JUnit suite passed all 146 tests on commit `ba3159d`.
