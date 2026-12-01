@@ -34,7 +34,7 @@ public class Term {
 
     /** Appends a course to this term. */
     public void addCourse(CourseRecord course) {
-        // Stub for the append test.
+        courses.add(course);
     }
 
     /** Returns an unmodifiable snapshot of the courses in this term. */
