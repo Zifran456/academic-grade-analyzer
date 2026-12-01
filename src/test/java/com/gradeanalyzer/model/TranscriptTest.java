@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class TranscriptTest {
 
@@ -34,5 +35,14 @@ class TranscriptTest {
             List.of("WINTER-2026", "FALL-2026"),
             transcript.getTerms().stream().map(Term::getId).toList()
         );
+    }
+
+    @Test
+    void AddTerm_DuplicateIdWithWhitespace_ThrowsIllegalArgumentException() {
+        Transcript transcript = new Transcript();
+        transcript.addTerm("FALL-2026", "Fall 2026");
+
+        assertThrows(IllegalArgumentException.class,
+            () -> transcript.addTerm("  FALL-2026  ", "Another term"));
     }
 }
