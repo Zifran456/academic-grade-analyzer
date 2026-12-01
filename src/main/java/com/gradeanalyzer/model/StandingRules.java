@@ -10,6 +10,11 @@ public final class StandingRules {
         minGoodStandingGpa = 2.00;
     }
 
+    /** Creates rules with the supplied minimum GPA for good standing. */
+    public StandingRules(double minGoodStandingGpa) {
+        this();
+    }
+
     /** Returns the minimum GPA for good standing. */
     public double getMinGoodStandingGpa() {
         return minGoodStandingGpa;

@@ -12,4 +12,11 @@ class StandingPolicyTest {
 
         assertEquals(2.00, rules.getMinGoodStandingGpa());
     }
+
+    @Test
+    void GetMinGoodStandingGpa_CustomRules_ReturnsSuppliedThreshold() {
+        StandingRules rules = new StandingRules(2.50);
+
+        assertEquals(2.50, rules.getMinGoodStandingGpa());
+    }
 }
