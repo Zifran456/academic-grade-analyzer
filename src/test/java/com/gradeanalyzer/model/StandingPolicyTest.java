@@ -66,4 +66,13 @@ class StandingPolicyTest {
             "ACADEMIC_PROBATION", OptionalDouble.of(2.00), OptionalDouble.of(2.01)
         ));
     }
+
+    @Test
+    void EvaluateNextStanding_ProbationWithLowCumulativeGpa_RemainsOnProbation() {
+        StandingPolicy policy = new StandingPolicy();
+
+        assertEquals("ACADEMIC_PROBATION", policy.evaluateNextStanding(
+            "ACADEMIC_PROBATION", OptionalDouble.of(2.01), OptionalDouble.of(1.99)
+        ));
+    }
 }
