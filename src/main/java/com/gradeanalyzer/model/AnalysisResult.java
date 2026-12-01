@@ -3,6 +3,8 @@ package com.gradeanalyzer.model;
 import java.util.Objects;
 import java.util.OptionalDouble;
 
+import java.util.Locale;
+
 /** Stores the results of one academic analysis. */
 public final class AnalysisResult {
 
@@ -40,4 +42,9 @@ public final class AnalysisResult {
     public String getStanding() {
         return standing;
     }
+
+    /** Returns a text summary of the analysis. */
+    public String getSummary() {
+        return "";
+}
 }

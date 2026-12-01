@@ -5,6 +5,8 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class AnalysisResultTest {
 
@@ -35,5 +37,25 @@ class AnalysisResultTest {
             () -> assertEquals(OptionalDouble.empty(), result.getTermGPA()),
             () -> assertEquals(OptionalDouble.of(0.0), result.getCumulativeGPA())
         );
+    }
+
+    @Test
+    void getSummary_gpaNeedsRounding_displaysTwoDecimalPlaces() {
+        AnalysisResult result = new AnalysisResult(
+            OptionalDouble.of(3.375), OptionalDouble.of(4.0),
+            3, 6, "GOOD_STANDING"
+        );
+
+        assertTrue(result.getSummary().contains("Term GPA: 3.38"));
+    }
+
+    @Test
+    void getSummary_emptyTermGpa_displaysGpaUnavailable() {
+        AnalysisResult result = new AnalysisResult(
+            OptionalDouble.empty(), OptionalDouble.of(0.0),
+            0, 3, "STANDING_UNAVAILABLE"
+        );
+
+        assertTrue(result.getSummary().contains("Term GPA: GPA unavailable"));
     }
 }
