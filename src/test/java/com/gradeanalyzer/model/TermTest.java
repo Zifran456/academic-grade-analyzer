@@ -118,4 +118,12 @@ class TermTest {
 
         assertThrows(IndexOutOfBoundsException.class, () -> term.replaceCourse(index, replacement));
     }
+
+    @Test
+    void ReplaceCourse_NullCourse_ThrowsIllegalArgumentException() {
+        Term term = new Term("FALL-2026", "Fall 2026");
+        term.addCourse(new CourseRecord("ENSE 375", 85.0, 3.0));
+
+        assertThrows(IllegalArgumentException.class, () -> term.replaceCourse(0, null));
+    }
 }
