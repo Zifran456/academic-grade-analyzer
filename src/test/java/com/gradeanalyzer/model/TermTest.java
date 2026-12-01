@@ -2,6 +2,8 @@ package com.gradeanalyzer.model;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -39,5 +41,12 @@ class TermTest {
     @Test
     void Constructor_BlankName_ThrowsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> new Term("FALL-2026", "   "));
+    }
+
+    @Test
+    void GetCourses_NewTerm_ReturnsEmptyList() {
+        Term term = new Term("FALL-2026", "Fall 2026");
+
+        assertEquals(List.of(), term.getCourses());
     }
 }

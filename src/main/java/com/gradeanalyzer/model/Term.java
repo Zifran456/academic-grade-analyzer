@@ -1,5 +1,7 @@
 package com.gradeanalyzer.model;
 
+import java.util.List;
+
 /** Represents an academic term. */
 public class Term {
 
@@ -26,5 +28,10 @@ public class Term {
     /** Returns the term name. */
     public String getName() {
         return name;
+    }
+
+    /** Returns the courses in this term. */
+    public List<CourseRecord> getCourses() {
+        return null;
     }
 }
