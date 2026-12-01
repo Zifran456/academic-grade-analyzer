@@ -100,4 +100,11 @@ class TranscriptTest {
 
         assertThrows(UnsupportedOperationException.class, () -> terms.remove(0));
     }
+
+    @Test
+    void GetAllCourses_NoTerms_ReturnsEmptyList() {
+        Transcript transcript = new Transcript();
+
+        assertEquals(List.of(), transcript.getAllCourses());
+    }
 }

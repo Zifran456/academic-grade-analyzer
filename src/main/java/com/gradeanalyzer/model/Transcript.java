@@ -34,4 +34,9 @@ public class Transcript {
     public List<Term> getTerms() {
         return List.copyOf(terms);
     }
+
+    /** Returns courses from all terms in this transcript. */
+    public List<CourseRecord> getAllCourses() {
+        return null;
+    }
 }
