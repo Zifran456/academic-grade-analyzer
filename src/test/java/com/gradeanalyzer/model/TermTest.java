@@ -194,4 +194,17 @@ class TermTest {
 
         assertThrows(UnsupportedOperationException.class, () -> courses.remove(0));
     }
+
+    @Test
+    void GetCourses_TermChanges_PreservesEarlierSnapshot() {
+        Term term = new Term("FALL-2026", "Fall 2026");
+        CourseRecord first = new CourseRecord("ENSE 375", 85.0, 3.0);
+        CourseRecord second = new CourseRecord("ENSE 374", 80.0, 3.0);
+        term.addCourse(first);
+        List<CourseRecord> snapshot = term.getCourses();
+
+        term.addCourse(second);
+
+        assertEquals(List.of(first), snapshot);
+    }
 }
