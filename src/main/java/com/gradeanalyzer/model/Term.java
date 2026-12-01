@@ -42,7 +42,7 @@ public class Term {
 
     /** Replaces the course at the supplied zero-based index. */
     public void replaceCourse(int index, CourseRecord course) {
-        // Stub for the replacement test.
+        courses.set(index, course);
     }
 
     /** Returns an unmodifiable snapshot of the courses in this term. */
