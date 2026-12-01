@@ -42,4 +42,9 @@ public class StandingPolicy {
         }
         throw new IllegalArgumentException("Unknown current standing: " + currentStanding);
     }
+
+    /** Evaluates academic standing using the transcript's term history. */
+    public String evaluate(OptionalDouble termGPA, OptionalDouble cumulativeGPA, Transcript transcript) {
+        return null;
+    }
 }
