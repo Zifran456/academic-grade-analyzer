@@ -150,7 +150,23 @@ Equivalence class testing groups inputs that should behave the same way and pick
 ---
 
 ## 7. Integration Testing
-*(To be filled in by Teammate 3 for `AnalyzerController` working with `Transcript`, `Term`, `GPACalculator`, `GradingPolicy`, and `StandingPolicy`.)*
+**Test file:** `AnalyzerIntegrationTest.java`
+
+The integration tests use the real `AnalyzerController` and model classes. They check that course changes are reflected in GPA calculations, invalid edits are rejected, and analysis combines records across terms correctly.
+
+| ID | Scenario | Expected result | Actual result |
+| :---: | :--- | :--- | :--- |
+| IT1 | Add `ENSE375` with a mark of `85` and `3` credits to `FALL`, then analyze it | Term GPA is `4.00` | Term GPA was `4.00` |
+| IT2 | Change the course mark from `85` to `65`, then analyze again | Term GPA is `2.00` | Term GPA was `2.00` |
+| IT3 | Remove the only course in `FALL`, then analyze it | Term GPA is empty | An empty term GPA was returned |
+| IT4 | Attempt to change the mark from `85` to `101`, then analyze again | Original term GPA remains `4.00` | Term GPA remained `4.00` |
+| IT5 | Attempt to edit a course with a mark of `101` | Throws `IllegalArgumentException` | `IllegalArgumentException` was thrown |
+| IT6 | Analyze `FALL` with no courses | Standing is `STANDING_UNAVAILABLE` | `STANDING_UNAVAILABLE` was returned |
+| IT7 | Analyze two terms containing an `85` worth `3` credits and a `65` worth `1` credit | Cumulative GPA is `(4.00 × 3 + 2.00 × 1) / 4 = 3.50` | Cumulative GPA was `3.50` |
+| IT8 | Analyze the same two terms and check the combined credits | Cumulative credit total is `4.0` | Cumulative credit total was `4.0` |
+| IT9 | Analyze the same term twice | Each call returns a distinct `AnalysisResult` object | The two calls returned distinct objects |
+
+All nine integration tests passed.
 
 ---
 
