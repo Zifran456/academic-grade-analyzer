@@ -107,4 +107,22 @@ class TranscriptTest {
 
         assertEquals(List.of(), transcript.getAllCourses());
     }
+
+    @Test
+    void GetAllCourses_MultipleTerms_ReturnsEveryCourseInOrder() {
+        Transcript transcript = new Transcript();
+        transcript.addTerm("WINTER-2026", "Winter 2026");
+        transcript.addTerm("SPRING-2026", "Spring 2026");
+        transcript.addTerm("FALL-2026", "Fall 2026");
+        Term winter = transcript.getTerm("WINTER-2026");
+        Term fall = transcript.getTerm("FALL-2026");
+        CourseRecord firstCourse = new CourseRecord("ENSE 374", 85.0, 3.0);
+        CourseRecord secondCourse = new CourseRecord("ENSE 352", 80.0, 3.0);
+        CourseRecord thirdCourse = new CourseRecord("ENSE 375", 90.0, 3.0);
+        winter.addCourse(firstCourse);
+        winter.addCourse(secondCourse);
+        fall.addCourse(thirdCourse);
+
+        assertEquals(List.of(firstCourse, secondCourse, thirdCourse), transcript.getAllCourses());
+    }
 }
