@@ -91,4 +91,13 @@ class TranscriptTest {
 
         assertThrows(IllegalArgumentException.class, () -> transcript.getTerm("WINTER-2027"));
     }
+
+    @Test
+    void GetTerms_ModifyReturnedList_ThrowsUnsupportedOperationException() {
+        Transcript transcript = new Transcript();
+        transcript.addTerm("FALL-2026", "Fall 2026");
+        List<Term> terms = transcript.getTerms();
+
+        assertThrows(UnsupportedOperationException.class, () -> terms.remove(0));
+    }
 }
