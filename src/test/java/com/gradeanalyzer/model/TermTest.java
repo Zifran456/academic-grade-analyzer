@@ -97,4 +97,14 @@ class TermTest {
 
         assertEquals(List.of(first, replacement), term.getCourses());
     }
+
+    @Test
+    void ReplaceCourse_NegativeIndex_ThrowsIndexOutOfBoundsException() {
+        Term term = new Term("FALL-2026", "Fall 2026");
+        CourseRecord first = new CourseRecord("ENSE 375", 85.0, 3.0);
+        CourseRecord replacement = new CourseRecord("ENSE 375", 90.0, 3.0);
+        term.addCourse(first);
+
+        assertThrows(IndexOutOfBoundsException.class, () -> term.replaceCourse(-1, replacement));
+    }
 }
