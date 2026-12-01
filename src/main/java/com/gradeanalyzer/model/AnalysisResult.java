@@ -1,30 +1,43 @@
 package com.gradeanalyzer.model;
 
+import java.util.Objects;
 import java.util.OptionalDouble;
 
+/** Stores the results of one academic analysis. */
 public final class AnalysisResult {
+
+    private final OptionalDouble termGPA;
+    private final OptionalDouble cumulativeGPA;
+    private final double termCredits;
+    private final double cumulativeCredits;
+    private final String standing;
 
     public AnalysisResult(OptionalDouble termGPA, OptionalDouble cumulativeGPA,
                           double termCredits, double cumulativeCredits, String standing) {
+        this.termGPA = Objects.requireNonNull(termGPA, "termGPA");
+        this.cumulativeGPA = Objects.requireNonNull(cumulativeGPA, "cumulativeGPA");
+        this.termCredits = termCredits;
+        this.cumulativeCredits = cumulativeCredits;
+        this.standing = Objects.requireNonNull(standing, "standing");
     }
 
     public OptionalDouble getTermGPA() {
-        return OptionalDouble.empty();
+        return termGPA;
     }
 
     public OptionalDouble getCumulativeGPA() {
-        return OptionalDouble.empty();
+        return cumulativeGPA;
     }
 
     public double getTermCredits() {
-        return 0.0;
+        return termCredits;
     }
 
     public double getCumulativeCredits() {
-        return 0.0;
+        return cumulativeCredits;
     }
 
     public String getStanding() {
-        return "";
+        return standing;
     }
 }
