@@ -207,4 +207,24 @@ class TermTest {
 
         assertEquals(List.of(first), snapshot);
     }
+
+    @Test
+    void GetCourses_CourseListLifecycle_ReturnsEachState() {
+        Term term = new Term("FALL-2026", "Fall 2026");
+        CourseRecord original = new CourseRecord("ENSE 375", 85.0, 3.0);
+        CourseRecord replacement = new CourseRecord("ENSE 375", 90.0, 3.0);
+        List<CourseRecord> empty = term.getCourses();
+
+        term.addCourse(original);
+        List<CourseRecord> populated = term.getCourses();
+        term.replaceCourse(0, replacement);
+        List<CourseRecord> edited = term.getCourses();
+        term.removeCourse(0);
+        List<CourseRecord> emptied = term.getCourses();
+
+        assertEquals(
+            List.of(List.of(), List.of(original), List.of(replacement), List.of()),
+            List.of(empty, populated, edited, emptied)
+        );
+    }
 }
