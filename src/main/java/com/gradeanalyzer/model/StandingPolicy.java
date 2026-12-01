@@ -22,6 +22,10 @@ public class StandingPolicy {
                 && cumulativeGPA.getAsDouble() >= threshold;
             return meetsBothThresholds ? GOOD_STANDING : ACADEMIC_PROBATION;
         }
+        if (ACADEMIC_PROBATION.equals(currentStanding)
+                && termGPA.getAsDouble() >= threshold) {
+            return cumulativeGPA.getAsDouble() >= threshold ? GOOD_STANDING : ACADEMIC_PROBATION;
+        }
         return null;
     }
 }
