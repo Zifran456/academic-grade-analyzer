@@ -10,7 +10,11 @@ public class Transcript {
 
     /** Adds a term with the supplied ID and name. */
     public void addTerm(String id, String name) {
-        terms.add(new Term(id, name));
+        Term term = new Term(id, name);
+        if (terms.stream().anyMatch(existing -> existing.getId().equals(term.getId()))) {
+            throw new IllegalArgumentException("Duplicate term ID: " + term.getId());
+        }
+        terms.add(term);
     }
 
     /** Returns an unmodifiable snapshot of the terms in this transcript. */
