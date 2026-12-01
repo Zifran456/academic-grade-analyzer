@@ -125,4 +125,14 @@ class TranscriptTest {
 
         assertEquals(List.of(firstCourse, secondCourse, thirdCourse), transcript.getAllCourses());
     }
+
+    @Test
+    void GetAllCourses_ModifyReturnedList_ThrowsUnsupportedOperationException() {
+        Transcript transcript = new Transcript();
+        transcript.addTerm("FALL-2026", "Fall 2026");
+        transcript.getTerm("FALL-2026").addCourse(new CourseRecord("ENSE 375", 85.0, 3.0));
+        List<CourseRecord> courses = transcript.getAllCourses();
+
+        assertThrows(UnsupportedOperationException.class, () -> courses.remove(0));
+    }
 }
