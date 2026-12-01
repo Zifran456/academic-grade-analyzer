@@ -14,4 +14,13 @@ class TranscriptTest {
 
         assertEquals(List.of(), transcript.getTerms());
     }
+
+    @Test
+    void AddTerm_ValidTerm_StoresTerm() {
+        Transcript transcript = new Transcript();
+
+        transcript.addTerm("FALL-2026", "Fall 2026");
+
+        assertEquals(List.of("FALL-2026"), transcript.getTerms().stream().map(Term::getId).toList());
+    }
 }
