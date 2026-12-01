@@ -14,11 +14,17 @@ public class StandingPolicy {
     /** The student is on academic suspension. */
     public static final String ACADEMIC_SUSPENSION = "ACADEMIC_SUSPENSION";
 
+    /** A standing cannot be evaluated because a required GPA is missing. */
+    public static final String STANDING_UNAVAILABLE = "STANDING_UNAVAILABLE";
+
     private final StandingRules rules = new StandingRules();
 
     /** Returns the standing after applying the rules to the supplied GPAs. */
     public String evaluateNextStanding(String currentStanding, OptionalDouble termGPA,
                                        OptionalDouble cumulativeGPA) {
+        if (termGPA.isEmpty() || cumulativeGPA.isEmpty()) {
+            return STANDING_UNAVAILABLE;
+        }
         double threshold = rules.getMinGoodStandingGpa();
         if (GOOD_STANDING.equals(currentStanding)) {
             boolean meetsBothThresholds = termGPA.getAsDouble() >= threshold
