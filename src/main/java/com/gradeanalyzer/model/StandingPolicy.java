@@ -1,5 +1,7 @@
 package com.gradeanalyzer.model;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.OptionalDouble;
 
 /** Evaluates a student's academic standing. */
@@ -18,6 +20,12 @@ public class StandingPolicy {
     public static final String STANDING_UNAVAILABLE = "STANDING_UNAVAILABLE";
 
     private final StandingRules rules = new StandingRules();
+    private final GPACalculator calculator = new GPACalculator();
+    private final GradingPolicy gradingPolicy = new GradingPolicy();
+
+    /** Creates a policy with the default rules and grading scale. */
+    public StandingPolicy() {
+    }
 
     /** Returns the standing after applying the rules to the supplied GPAs. */
     public String evaluateNextStanding(String currentStanding, OptionalDouble termGPA,
@@ -43,8 +51,29 @@ public class StandingPolicy {
         throw new IllegalArgumentException("Unknown current standing: " + currentStanding);
     }
 
-    /** Evaluates academic standing using the transcript's term history. */
+    /**
+     * Replays the transcript in term order when both requested GPAs are available.
+     * A term with no courses leaves the previous standing in effect.
+     */
     public String evaluate(OptionalDouble termGPA, OptionalDouble cumulativeGPA, Transcript transcript) {
-        return null;
+        if (termGPA.isEmpty() || cumulativeGPA.isEmpty()) {
+            return STANDING_UNAVAILABLE;
+        }
+
+        String standing = GOOD_STANDING;
+        List<CourseRecord> cumulativeCourses = new ArrayList<>();
+        for (Term term : transcript.getTerms()) {
+            List<CourseRecord> termCourses = term.getCourses();
+            if (termCourses.isEmpty()) {
+                continue;
+            }
+            cumulativeCourses.addAll(termCourses);
+            standing = evaluateNextStanding(
+                standing,
+                calculator.calculate(termCourses, gradingPolicy),
+                calculator.calculate(cumulativeCourses, gradingPolicy)
+            );
+        }
+        return standing;
     }
 }
