@@ -17,6 +17,11 @@ public class Transcript {
         terms.add(term);
     }
 
+    /** Finds a term by its ID. */
+    public Term getTerm(String id) {
+        return null;
+    }
+
     /** Returns an unmodifiable snapshot of the terms in this transcript. */
     public List<Term> getTerms() {
         return List.copyOf(terms);

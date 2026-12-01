@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class TranscriptTest {
@@ -72,5 +73,14 @@ class TranscriptTest {
         Transcript transcript = new Transcript();
 
         assertThrows(IllegalArgumentException.class, () -> transcript.addTerm("FALL-2026", "   "));
+    }
+
+    @Test
+    void GetTerm_ExistingIdWithWhitespace_ReturnsStoredTerm() {
+        Transcript transcript = new Transcript();
+        transcript.addTerm("FALL-2026", "Fall 2026");
+        Term storedTerm = transcript.getTerms().get(0);
+
+        assertSame(storedTerm, transcript.getTerm("  FALL-2026  "));
     }
 }
