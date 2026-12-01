@@ -2,6 +2,8 @@ package com.gradeanalyzer.model;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.OptionalDouble;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class StandingPolicyTest {
@@ -18,5 +20,14 @@ class StandingPolicyTest {
         StandingRules rules = new StandingRules(2.50);
 
         assertEquals(2.50, rules.getMinGoodStandingGpa());
+    }
+
+    @Test
+    void EvaluateNextStanding_GoodStandingWithBothGpasAtThreshold_RemainsInGoodStanding() {
+        StandingPolicy policy = new StandingPolicy();
+
+        assertEquals("GOOD_STANDING", policy.evaluateNextStanding(
+            "GOOD_STANDING", OptionalDouble.of(2.00), OptionalDouble.of(2.00)
+        ));
     }
 }
