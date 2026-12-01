@@ -31,6 +31,9 @@ public class StandingPolicy {
             }
             return ACADEMIC_SUSPENSION;
         }
-        return null;
+        if (ACADEMIC_SUSPENSION.equals(currentStanding)) {
+            return ACADEMIC_SUSPENSION;
+        }
+        throw new IllegalArgumentException("Unknown current standing: " + currentStanding);
     }
 }
