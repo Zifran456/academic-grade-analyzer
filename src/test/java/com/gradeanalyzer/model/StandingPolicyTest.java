@@ -57,4 +57,13 @@ class StandingPolicyTest {
             "GOOD_STANDING", OptionalDouble.of(1.99), OptionalDouble.of(1.99)
         ));
     }
+
+    @Test
+    void EvaluateNextStanding_ProbationWithBothGpasMeetingThreshold_ReturnsToGoodStanding() {
+        StandingPolicy policy = new StandingPolicy();
+
+        assertEquals("GOOD_STANDING", policy.evaluateNextStanding(
+            "ACADEMIC_PROBATION", OptionalDouble.of(2.00), OptionalDouble.of(2.01)
+        ));
+    }
 }
