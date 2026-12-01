@@ -102,4 +102,13 @@ class StandingPolicyTest {
             "GOOD_STANDING", OptionalDouble.empty(), OptionalDouble.of(2.00)
         ));
     }
+
+    @Test
+    void EvaluateNextStanding_MissingCumulativeGpa_ReturnsStandingUnavailable() {
+        StandingPolicy policy = new StandingPolicy();
+
+        assertEquals("STANDING_UNAVAILABLE", policy.evaluateNextStanding(
+            "ACADEMIC_SUSPENSION", OptionalDouble.of(2.00), OptionalDouble.empty()
+        ));
+    }
 }
