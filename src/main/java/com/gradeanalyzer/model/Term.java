@@ -34,6 +34,9 @@ public class Term {
 
     /** Appends a course to this term. */
     public void addCourse(CourseRecord course) {
+        if (course == null) {
+            throw new IllegalArgumentException("Course must not be null.");
+        }
         courses.add(course);
     }
 
