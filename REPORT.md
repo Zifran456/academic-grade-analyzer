@@ -1,7 +1,7 @@
 # ENSE 375 – Software Testing and Validation
 # Academic Grade Analyzer
 
-**Group 3 Members:**  
+**Team (Group 3):**  
 * Zifran Chowdhury (Student ID: 200502201)  
 * Gabriel Sampaga (Student ID: 200426525)  
 * Mohammad Suhayb Hoolash (Student ID: 200510097)  
@@ -473,6 +473,45 @@ The selected Model-View-Controller (MVC) architecture also provides economic ben
 Overall, these considerations influenced the selection of a design that prioritizes accessibility, affordability, reliability, and maintainability while meeting the project's functional requirements.
 
 #### 3.3.3 Test Cases and Results
+
+To verify that the Academic Grade Analyzer satisfies its functional and non-functional requirements, we built an automated **JUnit 5** test suite executed via Maven (`mvn clean test`). The suite tests all 12 Java source files across 9 test classes and covers all eight required testing methods: **Path Testing**, **Data Flow Testing**, **Boundary Value Analysis (BVA)**, **Equivalence Class Testing (ECT)**, **Decision Table Testing (DTT)**, **State Transition Testing**, **Integration Testing**, and **Use Case Testing**.
+
+Full technical test specifications—including the Control Flow Graph (CFG), def-use tables, boundary values, equivalence partitions, decision table, state-transition tables, integration scenarios, and use-case scripts—are documented in [TESTING.md](TESTING.md).
+
+##### Automated Test Execution Summary
+
+All automated tests were executed on the merged `main` branch using `mvn clean test` (Java 17, Maven Surefire 3.2.5, JUnit Jupiter 5.10.1). The full suite completed in **6.572 seconds** with **146 of 146 tests passing** (0 failures, 0 errors, 0 skipped).
+
+| Test Class | Testing Method(s) Applied | Tests Run | Passed | Failed | Result |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| `GPACalculatorWhiteBoxTest` | Path Testing, Data Flow Testing, ECT | 11 | 11 | 0 | Pass |
+| `CourseRecordTest` | BVA, ECT | 21 | 21 | 0 | Pass |
+| `GradingPolicyTest` | BVA, ECT | 37 | 37 | 0 | Pass |
+| `TermTest` | BVA, State Transition Testing | 22 | 22 | 0 | Pass |
+| `TranscriptTest` | ECT, Unit Testing | 14 | 14 | 0 | Pass |
+| `StandingPolicyTest` | Decision Table Testing, BVA, State Transition Testing | 17 | 17 | 0 | Pass |
+| `AnalysisResultTest` | ECT, Immutability & Summary Formatting | 9 | 9 | 0 | Pass |
+| `AnalyzerIntegrationTest` | Integration Testing (Controller + Model) | 9 | 9 | 0 | Pass |
+| `AnalyzerUseCaseTest` | Use Case Testing (Simulated Console I/O) | 6 | 6 | 0 | Pass |
+| **Total** | **All 8 Required Testing Methods** | **146** | **146** | **0** | **Pass** |
+
+##### Representative Test Cases (Expected vs. Actual Results)
+
+The table below summarizes representative executed test cases from each testing method, comparing expected outcomes against actual observed results.
+
+| ID | Testing Method | Target & Scenario | Input(s) | Expected Output | Actual Output | Status |
+| :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| **TP2** | Path & Data Flow | `GPACalculator.calculate()` on an empty course list | `courses = []` | `OptionalDouble.empty()` (no divide-by-zero) | `OptionalDouble.empty()` | Pass |
+| **TP6** | Path & Data Flow | `GPACalculator.calculate()` across 3 unequal-credit courses | `(85.0, 3.0)`, `(65.0, 1.5)`, `(55.0, 4.5)` | `19.5 / 9.0` ($\approx 2.17$) | `2.1666666667` | Pass |
+| **BVA-1** | BVA | `CourseRecord` credit weight just below minimum (`0.5`) | `credits = 0.4` | Throws `IllegalArgumentException` | `IllegalArgumentException` thrown | Pass |
+| **BVA-2** | BVA | `GradingPolicy` B/A band cutoff (`80.00`) | `mark = 79.99`, `80.00` | `3.0` (B), `4.0` (A) | `3.0`, `4.0` | Pass |
+| **EC17** | ECT | `Transcript.addTerm()` duplicate term ID after trimming | `"  FALL-2026  "` after `"FALL-2026"` | Throws `IllegalArgumentException` | `IllegalArgumentException` thrown | Pass |
+| **DTT-7** | Decision Table | `StandingPolicy` on probation with term GPA below `2.00` | `ACADEMIC_PROBATION`, Term `1.99`, Cumul. `2.01` | `ACADEMIC_SUSPENSION` | `ACADEMIC_SUSPENSION` | Pass |
+| **ST-1** | State Transition | `StandingPolicy` multi-term recovery from probation | Term GPAs in order: `1.00`, `4.00` | `GOOD_STANDING` → `ACADEMIC_PROBATION` → `GOOD_STANDING` | Probation after Term 1; Good Standing after Term 2 | Pass |
+| **IT4** | Integration | `AnalyzerController.editCourse()` rejects invalid mark without altering stored record | Edit `85` to `101`, then analyze `FALL` | Rejects edit; term GPA stays `4.00` | Rejected edit; term GPA remained `4.00` | Pass |
+| **UC3** | Use Case | Remove the last course via console menu and analyze term | Remove index `0` in `FALL`, analyze `FALL` | Console output contains `GPA unavailable` | Console output contained `GPA unavailable` | Pass |
+| **UC4** | Use Case | Enter a non-numeric mark through console menu | Course `STAT251`, mark `abc` | Console prints `Error: Mark must be a number.` | Console printed expected error message | Pass |
+
 #### 3.3.4 Limitations
 
 ---
