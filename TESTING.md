@@ -1,6 +1,6 @@
 # ENSE 375 – Test Plan
 **Project:** Academic Grade Analyzer  
-**Group 3:** Zifran Chowdhury, Gabriel Sampaga, Mohammad Suhayb Hoolash  
+**Team:** Zifran Chowdhury, Gabriel Sampaga, Mohammad Suhayb Hoolash  
 
 ## How to Run the Tests
 Run all automated JUnit 5 tests from the project root using Maven:
@@ -14,12 +14,12 @@ mvn clean test
 | :--- | :--- | :--- | :--- |
 | **1. Path Testing** | Every route through `GPACalculator.calculate()` | `GPACalculatorWhiteBoxTest.java` | Complete |
 | **2. Data Flow Testing** | How totals are updated and used in `GPACalculator.calculate()` | `GPACalculatorWhiteBoxTest.java` | Complete |
-| **3. Boundary Value Analysis (BVA)** | Edge limits in `CourseRecord`, `GradingPolicy`, and `Term` | `CourseRecordTest.java`, `GradingPolicyTest.java`, `TermTest.java` | Partial (Model core done) |
-| **4. Equivalence Class Testing (ECT)** | Valid and invalid input groups across model classes | Same model unit test files | Partial (Model core done) |
+| **3. Boundary Value Analysis (BVA)** | Edge limits in `CourseRecord`, `GradingPolicy`, and `Term` | `CourseRecordTest.java`, `GradingPolicyTest.java`, `TermTest.java` | Complete |
+| **4. Equivalence Class Testing (ECT)** | Valid and invalid input groups across model classes | `CourseRecordTest.java`, `GradingPolicyTest.java`, `GPACalculatorWhiteBoxTest.java`, `TranscriptTest.java`, `AnalysisResultTest.java` | Complete |
 | **5. Decision Table Testing (DTT)** | GPA rule combinations in `StandingPolicy` | `StandingPolicyTest.java` | Complete |
 | **6. State Transition Testing** | Standing changes across terms and `Term` list changes | `StandingPolicyTest.java`, `TermTest.java` | Complete |
-| **7. Integration Testing** | `AnalyzerController` working with all Model classes | `AnalyzerIntegrationTest.java` | Pending (Teammate 3) |
-| **8. Use Case Testing** | Full user workflows in `AnalyzerView` + `AnalyzerController` | `AnalyzerUseCaseTest.java` | Pending (Teammate 3) |
+| **7. Integration Testing** | `AnalyzerController` working with all Model classes | `AnalyzerIntegrationTest.java` | Complete |
+| **8. Use Case Testing** | Full user workflows in `AnalyzerView` + `AnalyzerController` | `AnalyzerUseCaseTest.java` | Complete |
 
 ---
 
@@ -156,8 +156,11 @@ Equivalence class testing groups inputs that should behave the same way and pick
 | `Transcript.getAllCourses()` | EC21 (Valid) | Zero terms | New transcript | Returns an empty list |
 | `Transcript.getAllCourses()` | EC22 (Valid) | Multiple terms, including an empty term | Two courses in winter, none in spring, one in fall | Returns all three courses in term and course order |
 | `Transcript` list getters | EC23 (Invalid) | Caller attempts to remove an item from a returned list | `remove(0)` on either returned list | Throws `UnsupportedOperationException` |
+| `AnalysisResult` (GPAs & summary) | EC24 (Valid) | Both term and cumulative GPAs available | Term `4.00`, Cumul. `3.50`, `GOOD_STANDING` | Preserves values and formats both GPAs to 2 decimals |
+| `AnalysisResult` (GPAs & summary) | EC25 (Valid) | Empty term or cumulative GPA | Empty `OptionalDouble`, `STANDING_UNAVAILABLE` | Displays `GPA unavailable` instead of `0.00` |
+| `AnalysisResult` (validation) | EC26 (Invalid) | Negative/non-finite credits or blank standing | Credits `-1.0` or `standing = ""` | Throws `IllegalArgumentException` |
 
-All 14 cases in `TranscriptTest.java` passed.
+All 14 cases in `TranscriptTest.java` and all 9 cases in `AnalysisResultTest.java` passed.
 
 ---
 
@@ -244,4 +247,4 @@ The use-case tests run the console menu with a real `AnalyzerController`. Each t
 | UC5 | Continue using the menu after an invalid mark | `FALL` contains `ENSE375` with a mark of `85` and `3` credits | Attempt to add `STAT251` with a mark of `101` and `3` credits, then analyze `FALL` | The next analysis runs and the output contains `4.00` | The next analysis ran and the output contained `4.00` | Pass |
 | UC6 | Handle a request to analyze a missing term | New controller with no terms | Choose Analyze Term and enter `MISSING` | Console output contains `Error:` | Console output contained `Error:` | Pass |
 
-All six use-case tests passed. The full JUnit suite passed all 146 tests on commit `ba3159d`.
+All six use-case tests passed. The full JUnit suite passed all 146 tests (0 failures, 0 errors, 0 skipped) across all 9 test classes on the merged `main` branch.
