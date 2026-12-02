@@ -476,11 +476,11 @@ Overall, these considerations influenced the selection of a design that prioriti
 
 To verify that the Academic Grade Analyzer satisfies its functional and non-functional requirements, we built an automated **JUnit 5** test suite executed via Maven (`mvn clean test`). The suite tests all 12 Java source files across 9 test classes and covers all eight required testing methods: **Path Testing**, **Data Flow Testing**, **Boundary Value Analysis (BVA)**, **Equivalence Class Testing (ECT)**, **Decision Table Testing (DTT)**, **State Transition Testing**, **Integration Testing**, and **Use Case Testing**.
 
-Full technical test specifications—including the Control Flow Graph (CFG), def-use tables, boundary values, equivalence partitions, decision table, state-transition tables, integration scenarios, and use-case scripts—are documented in [TESTING.md](TESTING.md).
+Full technical test specifications, including the Control Flow Graph (CFG), def-use tables, boundary values, equivalence partitions, decision table, state-transition tables, integration scenarios, and use-case scripts, are documented in [TESTING.md](TESTING.md).
 
-##### Automated Test Execution Summary
+##### Summary
 
-All automated tests were executed on the merged `main` branch using `mvn clean test` (Java 17, Maven Surefire 3.2.5, JUnit Jupiter 5.10.1). The full suite completed in **6.572 seconds** with **146 of 146 tests passing** (0 failures, 0 errors, 0 skipped).
+All automated tests were executed on the merged `main` branch using `mvn clean test`. The full suite completed in **6.572 seconds** with **146 of 146 tests passing** (0 failures, 0 errors, 0 skipped).
 
 | Test Class | Testing Method(s) Applied | Tests Run | Passed | Failed | Result |
 | :--- | :--- | :---: | :---: | :---: | :---: |
@@ -513,6 +513,14 @@ The table below summarizes representative executed test cases from each testing 
 | **UC4** | Use Case | Enter a non-numeric mark through console menu | Course `STAT251`, mark `abc` | Console prints `Error: Mark must be a number.` | Console printed expected error message | Pass |
 
 #### 3.3.4 Limitations
+
+While the Academic Grade Analyzer handles weighted GPA calculations, input validation, and academic standing, the current version has a few limitations:
+
+* **Manual Data Entry Only:** The application runs offline and does not connect to official university systems. Users have to type in their own course codes, marks, and credits, so typos can affect the results. All outputs are estimates and do not replace official university records or advising.
+* **No Saved Data:** All terms and courses are stored in memory only. Closing the application clears everything, and there is no way to save or load transcripts from a file or database.
+* **Basic Grading and Standing Rules:** The app uses a fixed 5-band 4.0 scale (`A` to `F`) and a `2.00` GPA standing threshold. It does not support more complex university rules like course retakes, pass/fail (`CR`/`NC`) exclusions, transfer credits, or plus/minus grades.
+* **No Degree or Prerequisite Checks:** The tool calculates GPAs and standing, but it does not track graduation requirements or course prerequisites.
+* **Console-Only Interface:** `AnalyzerView` uses a text-based console menu instead of a graphical interface (GUI). While this keeps the program simple and easy to test automatically, it is more basic to use than a desktop or web app.
 
 ---
 
