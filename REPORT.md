@@ -86,38 +86,38 @@ The primary objective of the Academic Grade Analyzer is to provide university st
 - Present calculated results in a clear and understandable manner.
 
 #### 2.2.3 Constraints
-**The design of the Academic Grade Analyzer is subject to the following constraints:**
-#### Economic Factors
+The design of the Academic Grade Analyzer is subject to the following constraints:
+
+**Economic Factors**
 - The application shall be developed using freely available development tools and shall not require paid external services for its core functionality.
 
-#### Security and Access
+**Security and Access**
 - The application shall not require access to official university records or student information systems.
 - The application shall minimize the collection of personal or sensitive information and only require information necessary to perform academic calculations.
 
-#### Reliability
+**Reliability**
 - The application shall produce consistent and deterministic GPA and academic-standing results when provided with the same valid input data.
 - The application shall validate course marks and credit values before performing calculations to reduce the possibility of incorrect results.
 
-#### Ethics
+**Ethics**
 - The application shall apply the predefined grading scale and academic-standing rules consistently to all users.
 - The application shall clearly identify calculated GPA and academic-standing results as estimates and shall not present them as official university records.
 
-#### Societal Impacts
+**Societal Impacts**
 - The application shall serve as an analytical aid to help students better understand their academic performance.
 - The application shall not be presented as a replacement for official university academic advising or academic records.
 
-#### Technical Constraints
+**Technical Constraints**
 - GPA calculations shall account for different course credit values rather than treating all courses as equally weighted.
 - The application shall perform its core GPA and academic-standing calculations without relying on external services during normal operation.
+
 ---
 
-
-
-# Academic Grade Analyzer — Three Design Alternatives
+# 3 Solutions
 
 These UML class diagrams show progressively better software designs for the same scope: entering course marks and credits, calculating weighted term and cumulative GPA, and determining academic standing. The first two use valid UML notation but deliberately weak architecture. Exact grading thresholds and academic-standing rules must be agreed before implementation.
 
-## Solution 1 — One overloaded class
+### 3.1 Solution 1
 
 ```mermaid
 classDiagram
@@ -157,7 +157,7 @@ class GradeAnalyzerApp {
 
 **Testing consequence:** A GPA test may need to initialize unrelated UI and application state. Failures are harder to isolate.
 
-## Solution 2 — Partial separation
+### 3.2 Solution 2
 
 ```mermaid
 classDiagram
@@ -213,7 +213,7 @@ Term "1" *-- "0..*" CourseRecord : contains
 
 **Testing consequence:** Calculation tests improve, but policy changes and UI workflows remain coupled. Invalid data can enter the model through several routes.
 
-## Solution 3 — MVC with focused model services
+### 3.3 Final Solution
 
 ```mermaid
 classDiagram
@@ -310,7 +310,7 @@ AnalyzerView ..> AnalysisResult : displays
 
 **Testing opportunities:** Test grade boundaries and invalid inputs; weighted GPA with unequal credits; term versus cumulative calculations; empty transcripts; policy decision tables; standing transitions where supported by the chosen policy; and controller-to-model integration.
 
-## Comparison
+#### Comparison
 
 | Aspect | Solution 1 | Solution 2 | Solution 3 |
 |---|---|---|---|
@@ -322,6 +322,24 @@ AnalyzerView ..> AnalysisResult : displays
 | Unit testing | Difficult to isolate | Easier calculations | Independently testable components |
 
 Notation: `+` means public, `-` means private, a solid arrow shows a navigable association, a dashed arrow shows a dependency, and the filled diamond means composition. `1` to `0..*` means one owner may contain zero or more child objects.
+
+#### Usage Instructions
+
+**Prerequisites:** Java 17+ and Apache Maven installed (or open the repository inside the course Dev Container).
+
+1. **Run the automated test suite** from the repository root:
+
+```bash
+mvn clean test
+```
+
+2. **Run the interactive console application:**
+
+```bash
+mvn exec:java
+```
+
+3. **Use the console menu** to add terms, add/edit/remove courses (course code, percentage mark from `0.0` to `100.0`, and credits from `0.5` to `6.0`), and analyze a term to view term GPA, cumulative GPA, credit totals, and academic standing.
 
 #### 3.3.1 Components
 
@@ -347,7 +365,7 @@ Two supporting configuration types complete the design: `GradeBand` represents t
 
 ##### Testing methods for each component
 
-Table 2 identifies the selected testing methods and the behaviour each method will check. **These tests are planned; execution and pass/fail results have not yet been recorded in this report.** Section 3.3.3 will document the implemented test cases and their observed results.
+Table 2 identifies the selected testing methods and the behaviour each method verifies across the implemented components. Executed test results are summarized in Section 3.3.3 and detailed in [TESTING.md](TESTING.md).
 
 **Table 2. Component testing methods and intended checks.**
 
@@ -363,7 +381,7 @@ Table 2 identifies the selected testing methods and the behaviour each method wi
 | `StandingPolicy` and `StandingRules` | Decision-table and boundary-value testing; state-transition testing where history matters | Test every applicable combination of standing conditions and values around each threshold. If the policy uses earlier standing, test the permitted changes between standing states. |
 | `AnalysisResult` | Equivalence-class checks in unit tests, plus integration testing | Check that supplied values are preserved and correctly summarized. Confirm that later edits and analyses do not mutate an earlier result object. |
 
-JUnit will support automated model and controller tests. Integration tests will connect the components, while use-case tests will exercise complete user workflows. White-box paths and definition-use pairs will be derived from the implementation; they cannot be established from the class diagram alone. Boundary values and expected standing outcomes will use the agreed grading scale, precision, and standing rules.
+JUnit 5 supports automated model, controller, and view tests. Integration tests connect the components, while use-case tests exercise complete console workflows. White-box paths and definition-use pairs were derived directly from the implemented `GPACalculator.calculate()` method, and boundary values and standing outcomes follow the documented 5-band 4.0 grading scale and 2.00 GPA standing threshold.
 
 ##### Component block diagram
 
@@ -414,43 +432,43 @@ flowchart TB
 1. **Add or edit a course:** The view sends input to the controller. The controller checks the target term and course index where applicable, validates the mark through `GradingPolicy`, and constructs a `CourseRecord`. The appropriate `Term` is updated only after validation succeeds. A failed request produces an error without changing the stored course.
 2. **Remove a course:** The controller locates the term and validates the index before requesting removal. The view clears or refreshes the previous analysis so an outdated GPA is not presented as current.
 3. **Calculate GPA:** The controller obtains the selected term's courses and the transcript's combined courses. It passes the eligible records to `GPACalculator`, which uses `GradingPolicy` to convert marks and calculates `sum(grade points × credits) / sum(credits)` for each course set.
-4. **Evaluate and display results:** The controller supplies available GPAs and any required history to `StandingPolicy`. It packages the outputs in `AnalysisResult` for the view. If a course set has no eligible credits, the workflow reports its GPA as unavailable instead of dividing by zero or substituting zero; standing must not be evaluated using a fabricated GPA.#### 3.3.1 Components
+4. **Evaluate and display results:** The controller supplies available GPAs and any required history to `StandingPolicy`. It packages the outputs in `AnalysisResult` for the view. If a course set has no eligible credits, the workflow reports its GPA as unavailable instead of dividing by zero or substituting zero; standing must not be evaluated using a fabricated GPA.
 
 #### 3.3.2 Environmental, Societal, Safety, and Economic Considerations
 
 The Academic Grade Analyzer was designed with environmental, societal, safety, and economic considerations in mind. Although the application primarily focuses on calculating student GPAs and determining academic standing, these factors are important in ensuring that the system is accessible, reliable, and practical for university students.
 
-**Evironmental Considerations**
+**Environmental Considerations**
 
-The Academic Grade Analyzer is a software-based application that does not require any additional physical hardware or materials to operate. Students can perform GPA calculations without relying on handwritten calculaions or printed academic records. This can reduce unnecessary paper consumption.
+The Academic Grade Analyzer is a software-based application that does not require any additional physical hardware or materials to operate. Students can perform GPA calculations without relying on handwritten calculations or printed academic records. This can reduce unnecessary paper consumption.
 
-The application is also designed to perform its calculations locally without relying on external services during normal operation. This keeps the system relatively lightweight and avoids unnecessary network communications. Although the application still requires electricy and a computer, its environmental impact is relatively small.
+The application is also designed to perform its calculations locally without relying on external services during normal operation. This keeps the system relatively lightweight and avoids unnecessary network communications. Although the application still requires electricity and a computer, its environmental impact is relatively small.
 
 **Societal Considerations**
 
-The Academic Grade Anaylzer has a limited societal impact since its primary use is to assist students in calculating their GPAs. Its main benefit is providing a convenient way for students to check their academic performance without having to manually calculate weighted grades.
+The Academic Grade Analyzer has a limited societal impact since its primary use is to assist students in calculating their GPAs. Its main benefit is providing a convenient way for students to check their academic performance without having to manually calculate weighted grades.
 
 The application is designed to be straightforward to use and does not require specialized technical knowledge. It also avoids collecting unnecessary personal information.
 
-While the application may be useful for individual students, it is not expected to have significant impact on society as a whole. It is intended to be a supplementary academic planning tool rather than a replacement for official university records or academic advising. Calculated results should therefore be presented as estimates.
+While the application may be useful for individual students, it is not expected to have a significant impact on society as a whole. It is intended to be a supplementary academic planning tool rather than a replacement for official university records or academic advising. Calculated results are therefore presented as estimates.
 
 **Safety Considerations**
 
-The Academic Grade Anaylzer's main safety concerns involve the accuracy of its calculations, protection of user information, and prevention of misleading results. Incorrect GPA calculations or academic-standing classifications could cause students to misunderstand their academic progress.
+The Academic Grade Analyzer's main safety concerns involve the accuracy of its calculations, protection of user information, and prevention of misleading results. Incorrect GPA calculations or academic-standing classifications could cause students to misunderstand their academic progress.
 
-To reduce this risk, the application is designed to validate course marks and credit values before performing calculations. Invalid or incomplete inputs should produce clear error messsages rather than incorrect results.
+To reduce this risk, the application validates course marks and credit values before performing calculations. Invalid or incomplete inputs produce clear error messages rather than incorrect results.
 
-The application must also handle situations where a GPA cannot be calculated, such as when no eligible courses are entered. In these cases, the system should indicate that the GPA is unavailable rather than displaying an inaccurate value.
+The application also handles situations where a GPA cannot be calculated, such as when no eligible courses are entered. In these cases, the system indicates that the GPA is unavailable rather than displaying an inaccurate value.
 
-Additionally, the application is designed to produce consistent results when provided with the same valid inputs. Software testing will be used to verify the accuracy of GPA calculations, input validation, and academic-standing classifications.
+Additionally, the application produces consistent, deterministic results when provided with the same valid inputs. Automated software testing is used to verify the accuracy of GPA calculations, input validation, and academic-standing classifications.
 
 **Economic Considerations**
 
-The Academic Grade Anaylzer is intended to develop using freely available development tools, without requiring external services for its core functionality.
+The Academic Grade Analyzer is developed using freely available development tools, without requiring paid external services for its core functionality.
 
-The application is also designed to perform its calculations without connecting to official university databases or other external systems. This reduces potential costs associated with maintaining servers, accessing external services, or managing additional infrastructure.
+The application also performs its calculations without connecting to official university databases or other external systems. This reduces potential costs associated with maintaining servers, accessing external services, or managing additional infrastructure.
 
-The selected Model-View-Controller (MVC) architecture also provides economic benefits from a development perspective. By separating the user interface, calculation logic, and academic policies, individual components can be modified and tested without requiring major changes to the entire application. This can reduce the time and effort needed for debugging, maintenance, and future improvements.
+The selected Model-View-Controller (MVC) architecture also provides economic benefits from a development perspective. By separating the user interface, calculation logic, and academic policies, individual components can be modified and tested without requiring major changes to the entire application. This reduces the time and effort needed for debugging, maintenance, and future improvements.
 
 Overall, these considerations influenced the selection of a design that prioritizes accessibility, affordability, reliability, and maintainability while meeting the project's functional requirements.
 
