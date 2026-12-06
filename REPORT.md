@@ -639,6 +639,23 @@ gantt
 
 ## 6 Conclusion and Future Work
 
+### Conclusion
+
+We built the Academic Grade Analyzer to meet all of our planned functions, objectives, and constraints. Starting from a rough single-class design (Solution 1) and a partial split (Solution 2), we settled on a clean Model-View-Controller (MVC) structure in Java 17 with Maven. Separating the console menu (`AnalyzerView`), workflow coordination (`AnalyzerController`), course data (`Transcript`, `Term`, `CourseRecord`), and GPA/standing rules (`GradingPolicy`, `GPACalculator`, `StandingPolicy`, `AnalysisResult`) made the code much easier to organize and test.
+
+Using Test-Driven Development (TDD), we verified the program with all eight required testing methods: Path Testing, Data Flow Testing, Boundary Value Analysis, Equivalence Class Testing, Decision Table Testing, State Transition Testing, Integration Testing, and Use Case Testing. All 146 automated JUnit 5 tests across 9 test classes pass with 0 failures and 0 errors. The finished app calculates credit-weighted term and cumulative GPAs accurately, catches bad inputs without breaking stored courses, handles empty terms cleanly instead of dividing by zero, and determines academic standing offline.
+
+### Future Work
+
+Based on the limitations listed in Section 3.3.4, a few practical improvements could be added in future versions:
+
+* **Saving and Loading Data:** Add file save/load support (such as JSON or CSV) so students do not lose their terms and courses when closing the app.
+* **Graphical User Interface (GUI):** Build a simple desktop or web interface on top of `AnalyzerController`. Because the GPA math and rules are already separated in the Model, the console menu can be swapped out without rewriting the core logic.
+* **More Realistic University Rules:** Expand `GradingPolicy` and `StandingPolicy` to handle plus/minus grades, course retakes, pass/fail (`CR`/`NC`) courses, and transfer credits.
+* **Goal Tracking:** Add a "what-if" GPA calculator so students can see what marks they need in upcoming courses to reach a target GPA or stay in good standing.
+
+---
+
 ## 7 References
 
 ## 8 Appendix
