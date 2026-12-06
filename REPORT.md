@@ -526,26 +526,115 @@ While the Academic Grade Analyzer handles weighted GPA calculations, input valid
 
 ## 4 Team Work
 
+Our group divided tasks evenly across design, coding, testing, and documentation, and held regular meetings to track our progress for each course milestone.
+
 ### 4.1 Meeting 1
-**Time:**  
-**Agenda:** 
+**Time:** September 14, 2026, 2:00 PM to 2:45 PM  
+**Agenda:** Topic Selection and Initial Task Distribution
 
 | Team Member | Previous Task | Completion State | Next Task |
-| :--- | :--- | :--- | :--- | 
-| Member 1 Name | N/A | N/A | N/A |
-| Member 2 Name | N/A | N/A | N/A |
-| Member 3 Name | N/A | N/A | N/A |
+| :--- | :--- | :---: | :--- |
+| Zifran Chowdhury | N/A | N/A | Set up repository and help draft problem definition |
+| Gabriel Sampaga | N/A | N/A | Research project scope and help draft requirements |
+| Mohammad Suhayb Hoolash | N/A | N/A | Draft project constraints and initial `README.md` |
 
 ### 4.2 Meeting 2
+**Time:** October 4, 2026, 3:00 PM to 4:30 PM  
+**Agenda:** Review Requirements and Plan Design Solutions
+
+| Team Member | Previous Task | Completion State | Next Task |
+| :--- | :--- | :---: | :--- |
+| Zifran Chowdhury | Repository setup and problem definition | 100% | Work on initial design alternatives and diagrams |
+| Gabriel Sampaga | Requirements draft | 100% | Work on design alternatives and component planning |
+| Mohammad Suhayb Hoolash | Constraints and initial `README.md` | 100% | Help draft final MVC design and comparison table |
 
 ### 4.3 Meeting 3
+**Time:** October 30, 2026, 7:00 PM to 8:50 PM  
+**Agenda:** Finalize MVC Design and Divide Coding and Testing Tasks
+
+| Team Member | Previous Task | Completion State | Next Task |
+| :--- | :--- | :---: | :--- |
+| Zifran Chowdhury | Initial design alternatives and diagrams | 100% | Set up Maven project, core model classes, and unit tests |
+| Gabriel Sampaga | Design alternatives and component planning | 100% | Start assigned model classes, unit tests, and `TESTING.md` updates |
+| Mohammad Suhayb Hoolash | Final MVC design and comparison table | 100% | Finish considerations draft and start controller/view implementation |
 
 ### 4.4 Meeting 4
+**Time:** November 25, 2026, 1:00 PM to 5:00 PM  
+**Agenda:** Implementation and Testing Progress Check-In
+
+| Team Member | Previous Task | Completion State | Next Task |
+| :--- | :--- | :---: | :--- |
+| Zifran Chowdhury | Maven setup and core model classes | 100% | Support branch reviews, white-box tests, and report updates |
+| Gabriel Sampaga | Assigned model classes and tests | 100% | Finish remaining model tests and `TESTING.md` sections |
+| Mohammad Suhayb Hoolash | Controller/view implementation and considerations | 100% | Finish integration/use-case tests and `TESTING.md` sections |
+
+### 4.5 Meeting 5
+**Time:** *(To be updated)*  
+**Agenda:** *(To be updated)*
+
+| Team Member | Previous Task | Completion State | Next Task |
+| :--- | :--- | :---: | :--- |
+| Zifran Chowdhury | | | |
+| Gabriel Sampaga | | | |
+| Mohammad Suhayb Hoolash | | | |
 
 ---
 
 ## 5 Project Management
 
+Our project ran from September 10, 2026 to December 7, 2026, following the course deliverable deadlines. Once our main MVC design and Maven setup were done, we worked on documentation (`T6` and `T9`) at the same time as coding (`T7` and `T8`) so everyone could keep making progress without waiting on each other.
+
+### Gantt Chart
+
+```mermaid
+gantt
+    title Academic Grade Analyzer Project Schedule (Fall 2026)
+    dateFormat YYYY-MM-DD
+    axisFormat %b %d
+
+    section Planning & Design
+    T1 Problem Definition                 :crit, t1, 2026-09-10, 7d
+    T2 Requirements & Constraints         :crit, t2, after t1, 7d
+    T3 Solutions 1 & 2 Design             :crit, t3, after t2, 14d
+    T4 Final MVC Design                   :crit, t4, after t3, 21d
+
+    section Coding & Testing
+    T5 Maven Setup & Core GPA Classes     :crit, t5, after t4, 14d
+    T7 Term, Transcript & Standing        :crit, t7, after t5, 12d
+    T8 Controller, View & Full Tests      :crit, t8, after t7, 7d
+
+    section Documentation
+    T6 Considerations & README            :t6, after t4, 10d
+    T9 Core TESTING.md Draft              :t9, after t5, 8d
+
+    section Wrap-Up
+    T10 Merge Branches & Finalize Report  :crit, t10, after t8, 4d
+    T11 Slides, Video & Submission        :crit, t11, after t10, 2d
+```
+
+**Fig. 2. Gantt chart showing our project timeline. Tasks highlighted in red are on the critical path.**
+
+### Tasks, Predecessors, and Slack Time
+
+| Task | Description | Duration | Predecessor(s) | Slack Time | On Critical Path? |
+| :---: | :--- | :---: | :---: | :---: | :---: |
+| **T1** | Problem Definition (Section 2.1) | 7 days | None | 0 days | Yes |
+| **T2** | Requirements and Constraints (Section 2.2) | 7 days | T1 | 0 days | Yes |
+| **T3** | Solutions 1 and 2 (Sections 3.1–3.2) | 14 days | T2 | 0 days | Yes |
+| **T4** | Final MVC Design (Section 3.3.1) | 21 days | T3 | 0 days | Yes |
+| **T5** | Maven Setup and Core GPA Model + Tests | 14 days | T4 | 0 days | Yes |
+| **T6** | Section 3.3.2 Considerations and `README.md` | 10 days | T4 | 23 days | No |
+| **T7** | `Term`, `Transcript`, and `StandingPolicy` + Tests | 12 days | T5 | 0 days | Yes |
+| **T8** | Controller, View, Integration, and Use-Case Tests | 7 days | T7 | 0 days | Yes |
+| **T9** | Core `TESTING.md` Draft | 8 days | T5 | 11 days | No |
+| **T10** | Merge Branches, Run All 146 Tests, Finish Reports | 4 days | T6, T8, T9 | 0 days | Yes |
+| **T11** | Presentation Slides, Demo Video, and Final Submission | 2 days | T10 | 0 days | Yes |
+
+### Critical Path
+
+* **Critical Path:** `T1 -> T2 -> T3 -> T4 -> T5 -> T7 -> T8 -> T10 -> T11` (88 days total)
+* **Tasks with Slack:** `T6` (23 days) and `T9` (11 days) had extra flexibility because they were written during the same period as coding before the final merge (`T10`). Any delay on the critical path tasks would have pushed back our final submission.
+  
 ---
 
 ## 6 Conclusion and Future Work
