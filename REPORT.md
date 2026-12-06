@@ -300,7 +300,7 @@ AnalyzerView ..> AnalysisResult : displays
 
 **Why this is a good design for the project:** It supports MVC, limits coupling, and makes validation, calculations, standing rules, and controller workflows independently testable. It remains small enough for the stated application scope.
 
-**Implementation contracts:**
+**Implementation rules:**
 
 - Weighted GPA = sum of (grade points multiplied by GPA-eligible credits) divided by total GPA-eligible credits.
 - An empty eligible course list produces a clear "GPA unavailable" response; it does not divide by zero or assume a GPA of zero.
@@ -641,9 +641,9 @@ gantt
 
 ### Conclusion
 
-We built the Academic Grade Analyzer to meet all of our planned functions, objectives, and constraints. Starting from a rough single-class design (Solution 1) and a partial split (Solution 2), we settled on a clean Model-View-Controller (MVC) structure in Java 17 with Maven. Separating the console menu (`AnalyzerView`), workflow coordination (`AnalyzerController`), course data (`Transcript`, `Term`, `CourseRecord`), and GPA/standing rules (`GradingPolicy`, `GPACalculator`, `StandingPolicy`, `AnalysisResult`) made the code much easier to organize and test.
+We built the Academic Grade Analyzer to meet all of our planned functions, objectives, and constraints. Starting from a rough single-class design (Solution 1) and a partial split (Solution 2), we settled on a clean Model-View-Controller (MVC) structure in Java with Maven. Separating the console menu (`AnalyzerView`), workflow coordination (`AnalyzerController`), course data (`Transcript`, `Term`, `CourseRecord`), and GPA/standing rules (`GradingPolicy`, `GPACalculator`, `StandingPolicy`, `AnalysisResult`) made the code much easier to organize and test.
 
-Using Test-Driven Development (TDD), we verified the program with all eight required testing methods: Path Testing, Data Flow Testing, Boundary Value Analysis, Equivalence Class Testing, Decision Table Testing, State Transition Testing, Integration Testing, and Use Case Testing. All 146 automated JUnit 5 tests across 9 test classes pass with 0 failures and 0 errors. The finished app calculates credit-weighted term and cumulative GPAs accurately, catches bad inputs without breaking stored courses, handles empty terms cleanly instead of dividing by zero, and determines academic standing offline.
+Using Test-Driven Development (TDD), we verified the program with all eight required testing methods: Path Testing, Data Flow Testing, Boundary Value Analysis, Equivalence Class Testing, Decision Table Testing, State Transition Testing, Integration Testing, and Use Case Testing. All 146 automated JUnit tests across 9 test classes pass with 0 failures and 0 errors. The finished app calculates credit-weighted term and cumulative GPAs accurately, catches bad inputs without breaking stored courses, handles empty terms cleanly instead of dividing by zero, and determines academic standing offline.
 
 ### Future Work
 
