@@ -3,143 +3,202 @@ package com.gradeanalyzer.view;
 import com.gradeanalyzer.controller.AnalyzerController;
 import com.gradeanalyzer.model.AnalysisResult;
 import java.io.PrintStream;
-import java.util.NoSuchElementException;
+import java.util.Objects;
 import java.util.Scanner;
 
-/** Provides the console interface for the Academic Grade Analyzer. */
-public final class AnalyzerView {
+/**
+ * Console-based View in the MVC architecture.
+ * Collects user input, delegates all actions to AnalyzerController,
+ * and displays formatted results or error messages.
+ */
+public class AnalyzerView {
 
     private final AnalyzerController controller;
-    private final Scanner in;
+    private final Scanner scanner;
     private final PrintStream out;
 
-    /** Creates the view with its controller, input, and output. */
-    public AnalyzerView(AnalyzerController controller, Scanner in, PrintStream out) {
-        if (controller == null || in == null || out == null) {
-            throw new IllegalArgumentException("Controller, input, and output are required.");
-        }
-
-        this.controller = controller;
-        this.in = in;
-        this.out = out;
+    public AnalyzerView(AnalyzerController controller) {
+        this(controller, new Scanner(System.in), System.out);
     }
 
-    /** Runs the menu until the user chooses Exit or input ends. */
+    public AnalyzerView(AnalyzerController controller, Scanner scanner, PrintStream out) {
+        this.controller = Objects.requireNonNull(controller, "Controller must not be null.");
+        this.scanner = Objects.requireNonNull(scanner, "Scanner must not be null.");
+        this.out = Objects.requireNonNull(out, "Output stream must not be null.");
+    }
+
+    /**
+     * Runs the interactive console menu loop until the user chooses Exit.
+     */
     public void start() {
-        while (true) {
-            printMenu();
-        if (!in.hasNextLine()) {
-            return;
-    }
-    String choice = in.nextLine().trim();
-    // Keep the try/catch and switch from above here.
+        boolean running = true;
 
-            try {
-                switch (choice) {
-                    case "1" -> addTerm();
-                    case "2" -> submitCourseInput();
-                    case "3" -> editCourse();
-                    case "4" -> removeCourse();
-                    case "5" -> requestAnalysis(readLine("Term ID"));
-                    case "6" -> {
-                        out.println("Goodbye.");
-                        return;
-                    }
-                    default -> displayError("Choose an option from 1 to 6.");
+        while (running) {
+            printMenu();
+            if (!scanner.hasNextLine()) {
+                break;
+            }
+
+            String choice = scanner.nextLine().trim();
+            out.println();
+
+            boolean completed = false;
+            switch (choice) {
+                case "1" -> completed = runWithRetry(this::handleAddTerm);
+                case "2" -> completed = runWithRetry(this::submitCourseInput);
+                case "3" -> completed = runWithRetry(this::handleEditCourse);
+                case "4" -> completed = runWithRetry(this::handleRemoveCourse);
+                case "5" -> completed = runWithRetry(this::handleAnalyzeTerm);
+                case "6" -> {
+                    out.println("Goodbye.");
+                    running = false;
                 }
-            } catch (IllegalArgumentException | IndexOutOfBoundsException exception) {
-                displayError(exception.getMessage());
-            } catch (NoSuchElementException exception) {
-                displayError("Input ended before the request was complete.");
-                return;
+                default -> displayError("Invalid option. Please choose a number from 1 to 6.");
+            }
+
+            if (running && completed) {
+                pauseForMenu();
             }
         }
     }
 
-    /** Reads and submits a new course. */
-    public void submitCourseInput() {
-        String termId = readLine("Term ID");
-        String code = readLine("Course code");
-        double mark = readNumber("Mark");
-        double credits = readNumber("Credits");
+    /**
+     * Runs a menu action and loops back on validation/input errors so the user
+     * can try again without returning to the main menu. Typing 'cancel' exits
+     * back to the main menu immediately.
+     *
+     * @return true if the action succeeded, false if cancelled or input ended
+     */
+    private boolean runWithRetry(Runnable action) {
+        while (true) {
+            try {
+                action.run();
+                return true;
+            } catch (ActionCancelledException e) {
+                out.println("Cancelled. Returning to main menu.");
+                return false;
+            } catch (InputEndedException e) {
+                return false;
+            } catch (RuntimeException e) {
+                displayError(e.getMessage());
+                out.println("Please try again, or type 'cancel' to return to the main menu.");
+                out.println();
+            }
+        }
+    }
 
+    private void printMenu() {
+        out.println();
+        out.println("========================================");
+        out.println("        Academic Grade Analyzer");
+        out.println("========================================");
+        out.println("1. Add Term");
+        out.println("2. Add Course");
+        out.println("3. Edit Course");
+        out.println("4. Remove Course");
+        out.println("5. Analyze Term");
+        out.println("6. Exit");
+        out.println();
+        out.print("Choose an option (1-6): ");
+        out.flush();
+    }
+
+    private void handleAddTerm() {
+        String termId = readLine("Term ID: ");
+        String termName = readLine("Term name: ");
+        controller.addTerm(termId, termName);
+        out.println("Term added.");
+    }
+
+    public void submitCourseInput() {
+        String termId = readLine("Term ID: ");
+        String code = readLine("Course code: ");
+        double mark = readDouble("Mark: ", "Mark must be a number.");
+        double credits = readDouble("Credits: ", "Credits must be a number.");
         controller.addCourse(termId, code, mark, credits);
         out.println("Course added.");
     }
 
-    /** Requests and displays an analysis for the selected term. */
-    public void requestAnalysis(String termId) {
-        displayResult(controller.analyze(termId));
-    }
-
-    /** Displays an analysis result. */
-    public void displayResult(AnalysisResult result) {
-        out.println(result.getSummary());
-    }
-
-    /** Displays an error message. */
-    public void displayError(String message) {
-        out.println("Error: " + message);
-    }
-
-    private void printMenu() {
-        out.println("""
-            Academic Grade Analyzer
-            1. Add Term
-            2. Add Course
-            3. Edit Course
-            4. Remove Course
-            5. Analyze Term
-            6. Exit
-            """);
-        out.print("Choose an option: ");
-        out.flush();
-    }
-
-    private void addTerm() {
-        String id = readLine("Term ID");
-        String name = readLine("Term name");
-        controller.addTerm(id, name);
-        out.println("Term added.");
-    }
-
-    private void editCourse() {
-        String termId = readLine("Term ID");
-        int index = readCourseIndex();
-        String code = readLine("New course code");
-        double mark = readNumber("Mark");
-        double credits = readNumber("Credits");
-
-        controller.editCourse(termId, index, code, mark, credits);
+    private void handleEditCourse() {
+        String termId = readLine("Term ID: ");
+        int index = readInt("Course index (first course is 0): ", "Course index must be a whole number.");
+        String newCode = readLine("New course code: ");
+        double mark = readDouble("Mark: ", "Mark must be a number.");
+        double credits = readDouble("Credits: ", "Credits must be a number.");
+        controller.editCourse(termId, index, newCode, mark, credits);
         out.println("Course updated.");
     }
 
-    private void removeCourse() {
-        String termId = readLine("Term ID");
-        int index = readCourseIndex();
+    private void handleRemoveCourse() {
+        String termId = readLine("Term ID: ");
+        int index = readInt("Course index (first course is 0): ", "Course index must be a whole number.");
         controller.removeCourse(termId, index);
         out.println("Course removed.");
     }
 
-    private String readLine(String prompt) {
-        out.print(prompt + ": ");
+    private void handleAnalyzeTerm() {
+        String termId = readLine("Term ID: ");
+        requestAnalysis(termId);
+    }
+
+    public void requestAnalysis(String termId) {
+        AnalysisResult result = controller.analyze(termId);
+        displayResult(result);
+    }
+
+    public void displayResult(AnalysisResult result) {
+        out.println("----------------------------------------");
+        out.println(result.getSummary());
+        out.println("----------------------------------------");
+    }
+
+    public void displayError(String message) {
+        out.println("Error: " + message);
+    }
+
+    private void pauseForMenu() {
+        out.println();
+        out.print("Press Enter to return to the main menu...");
         out.flush();
-        return in.nextLine().trim();
-    }
-
-    private double readNumber(String label) {
-        try {
-            return Double.parseDouble(readLine(label));
-        } catch (NumberFormatException exception) {
-            throw new IllegalArgumentException(label + " must be a number.", exception);
+        if (scanner.hasNextLine()) {
+            scanner.nextLine();
         }
     }
 
-    private int readCourseIndex() {
-        try {
-            return Integer.parseInt(readLine("Course index (first course is 0)"));
-        } catch (NumberFormatException exception) {
-            throw new IllegalArgumentException("Course index must be a whole number.", exception);
+    private String readLine(String prompt) {
+        out.print(prompt);
+        out.flush();
+        if (!scanner.hasNextLine()) {
+            throw new InputEndedException();
         }
+        String line = scanner.nextLine();
+        if (line.trim().equalsIgnoreCase("cancel")) {
+            throw new ActionCancelledException();
+        }
+        return line;
+    }
+
+    private double readDouble(String prompt, String errorMessage) {
+        String raw = readLine(prompt).trim();
+        try {
+            return Double.parseDouble(raw);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(errorMessage);
+        }
+    }
+
+    private int readInt(String prompt, String errorMessage) {
+        String raw = readLine(prompt).trim();
+        try {
+            return Integer.parseInt(raw);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(errorMessage);
+        }
+    }
+
+    private static final class ActionCancelledException extends RuntimeException {
+    }
+
+    private static final class InputEndedException extends RuntimeException {
     }
 }

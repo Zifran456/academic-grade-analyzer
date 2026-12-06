@@ -22,13 +22,16 @@ class AnalyzerUseCaseTest {
             1
             FALL
             Fall
+
             2
             FALL
             ENSE375
             85
             3
+
             5
             FALL
+
             6
             """);
 
@@ -46,6 +49,7 @@ class AnalyzerUseCaseTest {
             ENSE375
             65
             3
+
             6
             """);
 
@@ -60,8 +64,10 @@ class AnalyzerUseCaseTest {
             4
             FALL
             0
+
             5
             FALL
+
             6
             """);
 
@@ -77,6 +83,7 @@ class AnalyzerUseCaseTest {
             FALL
             STAT251
             abc
+            cancel
             6
             """);
 
@@ -93,8 +100,10 @@ class AnalyzerUseCaseTest {
             STAT251
             101
             3
+            cancel
             5
             FALL
+
             6
             """);
 
@@ -106,6 +115,7 @@ class AnalyzerUseCaseTest {
         String output = runMenu(new AnalyzerController(), """
             5
             MISSING
+            cancel
             6
             """);
 
