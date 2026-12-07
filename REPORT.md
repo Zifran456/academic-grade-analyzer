@@ -659,3 +659,31 @@ Based on the limitations listed in Section 3.3.4, a few practical improvements c
 ## 7 References
 
 ## 8 Appendix
+
+### Appendix A Running the Application
+
+Run the following commands from the project root using Java 17 and Maven:
+
+```bash
+mvn clean test
+mvn compile exec:java
+```
+
+The first command runs the automated JUnit suite. The second compiles and starts the console application.
+
+### Appendix B Sample GPA Calculation
+
+This example shows how to add a term, enter a course, and analyze the result from the console menu.
+
+| Step | Menu option | Input | Expected result |
+| :---: | :--- | :--- | :--- |
+| 1 | `1` — Add Term | Term ID `FALL`, term name `Fall` | The term is added. |
+| 2 | `2` — Add Course | Term ID `FALL`, course `ENSE375`, mark `85`, credits `3` | The course is added to `FALL`. |
+| 3 | `5` — Analyze Term | Term ID `FALL` | Term GPA `4.00`, cumulative GPA `4.00`, term and cumulative credits `3.0`, and `GOOD_STANDING`. |
+| 4 | `6` — Exit | None | The application exits. |
+
+A mark of `85` maps to `4.00` grade points under the project’s grading scale. With one 3-credit course, both GPAs are `(4.00 × 3) / 3 = 4.00`.
+
+### Appendix C Supporting Test Evidence
+
+The complete test cases and observed outcomes are recorded in [TESTING.md](TESTING.md) [2]. Section 7 of that file documents the nine controller integration tests, and Section 8 documents the six console use-case tests.
