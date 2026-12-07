@@ -658,6 +658,14 @@ Based on the limitations listed in Section 3.3.4, a few practical improvements c
 
 ## 7 References
 
+[1] University of Regina, *ENSE 375 Software Testing and Validation Lab Materials*, Fall 2026.
+
+[2] JUnit Team, [*JUnit 5 Release Notes*, version 5.10.1](https://docs.junit.org/5.10.1/release-notes/), Nov. 2023.
+
+[3] Apache Software Foundation, [“Introduction to the Build Lifecycle,”](https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html) *Apache Maven Documentation*.
+
+[4] M. Fowler, [“Test Driven Development,”](https://www.martinfowler.com/bliki/TestDrivenDevelopment.html) Dec. 11, 2023.
+
 ## 8 Appendix
 
 ### Appendix A Running the Application
