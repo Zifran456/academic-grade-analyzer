@@ -16,7 +16,7 @@
     * [2.2.1 Functions](#221-functions)
     * [2.2.2 Objectives](#222-objectives)
     * [2.2.3 Constraints](#223-constraints)
-* [3 Solution](#3-solution)
+* [3 Solutions](#3-solutions)
   * [3.1 Solution 1](#31-solution-1)
   * [3.2 Solution 2](#32-solution-2)
   * [3.3 Final Solution](#33-final-solution)
@@ -29,6 +29,7 @@
   * [4.2 Meeting 2](#42-meeting-2)
   * [4.3 Meeting 3](#43-meeting-3)
   * [4.4 Meeting 4](#44-meeting-4)
+  * [4.5 Meeting 5](#45-meeting-5)
 * [5 Project Management](#5-project-management)
 * [6 Conclusion and Future Work](#6-conclusion-and-future-work)
 * [7 References](#7-references)
@@ -113,7 +114,7 @@ The design of the Academic Grade Analyzer is subject to the following constraint
 
 ---
 
-# 3 Solutions
+## 3 Solutions
 
 These UML class diagrams show progressively better software designs for the same scope: entering course marks and credits, calculating weighted term and cumulative GPA, and determining academic standing. The first two use valid UML notation but deliberately weak architecture. Exact grading thresholds and academic-standing rules must be agreed before implementation.
 
@@ -569,14 +570,14 @@ Our group divided tasks evenly across design, coding, testing, and documentation
 | Mohammad Suhayb Hoolash | Controller/view implementation and considerations | 100% | Finish integration/use-case tests and `TESTING.md` sections |
 
 ### 4.5 Meeting 5
-**Time:** *(To be updated)*  
-**Agenda:** *(To be updated)*
+**Time:** December 5, 2026, 8:00 PM to 11:15 PM  
+**Agenda:** Finalize Report, Presentation Slides, and Demo Video
 
 | Team Member | Previous Task | Completion State | Next Task |
 | :--- | :--- | :---: | :--- |
-| Zifran Chowdhury | | | |
-| Gabriel Sampaga | | | |
-| Mohammad Suhayb Hoolash | | | |
+| Zifran Chowdhury | Support branch reviews, white-box tests, and report updates | 100% | Work on presentation slides and formatting |
+| Gabriel Sampaga | Finish remaining model tests and TESTING.md sections | 100% | Edit the presentation video |
+| Mohammad Suhayb Hoolash | Finish integration/use-case tests and TESTING.md sections | 100% | Finish remaining report sections and assist with slides and video |
 
 ---
 
@@ -665,6 +666,8 @@ Based on the limitations listed in Section 3.3.4, a few practical improvements c
 [3] Apache Software Foundation, [“Introduction to the Build Lifecycle,”](https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html) *Apache Maven Documentation*.
 
 [4] M. Fowler, [“Test Driven Development,”](https://www.martinfowler.com/bliki/TestDrivenDevelopment.html) Dec. 11, 2023.
+
+---
 
 ## 8 Appendix
 
