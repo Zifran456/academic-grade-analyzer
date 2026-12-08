@@ -14,12 +14,10 @@ An application for calculating credit-weighted term and cumulative GPAs and eval
 
 Calculating a GPA manually across courses with different credit weights is error-prone and makes it difficult to track academic standing across terms. **Academic Grade Analyzer** separates user interaction, academic records, GPA arithmetic, and policy rules into independent **Model-View-Controller (MVC)** components developed using **Test-Driven Development (TDD)** so each part can be maintained and tested in isolation.
 
-## Video Presentation
+## Presentation & Demo
+**YouTube:** [Watch our ENSE 375 Presentation & Demo](https://youtu.be/3NERyX3PauM?si=hC5p6sW3kUdIGQB5)
 
-Our project presentation covers the design, implementation,
-and testing of the Academic Grade Analyzer.
-
-[Watch our video presentation on YouTube](https://youtu.be/3NERyX3PauM)
+---
 
 ## Key Capabilities
 
@@ -35,9 +33,9 @@ and testing of the Academic Grade Analyzer.
 - **Build Tool:** Maven
 - **Testing Framework:** JUnit 5
 - **Architecture:** Model-View-Controller (MVC)
-  - `model` — `CourseRecord`, `Term`, `Transcript`, `GradeBand`, `GradingPolicy`, `GPACalculator`, `StandingRules`, `StandingPolicy`, `AnalysisResult`
-  - `controller` — `AnalyzerController`
-  - `view` — `AnalyzerView`
+  - model — `CourseRecord`, `Term`, `Transcript`, `GradeBand`, `GradingPolicy`, `GPACalculator`, `StandingRules`, `StandingPolicy`, `AnalysisResult`
+  - controller — `AnalyzerController`
+  - view — `AnalyzerView`
 
 ## Getting Started
 
