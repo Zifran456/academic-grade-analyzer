@@ -701,4 +701,4 @@ The complete test cases and observed outcomes are recorded in [TESTING.md](TESTI
 
 ### Appendix D: Presentation Video & Live Demo
 
-YouTube Presentation: [Watch our ENSE 375 Presentation & Demo](https://youtu.be/3NERyX3PauM?si=hC5p6sW3kUdIGQB5)
+YouTube: [Watch our ENSE 375 Presentation & Demo](https://youtu.be/3NERyX3PauM?si=hC5p6sW3kUdIGQB5)
