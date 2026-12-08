@@ -14,6 +14,13 @@ An application for calculating credit-weighted term and cumulative GPAs and eval
 
 Calculating a GPA manually across courses with different credit weights is error-prone and makes it difficult to track academic standing across terms. **Academic Grade Analyzer** separates user interaction, academic records, GPA arithmetic, and policy rules into independent **Model-View-Controller (MVC)** components developed using **Test-Driven Development (TDD)** so each part can be maintained and tested in isolation.
 
+## Video Presentation
+
+Our project presentation covers the design, implementation,
+and testing of the Academic Grade Analyzer.
+
+[Watch our video presentation on YouTube](https://youtu.be/3NERyX3PauM)
+
 ## Key Capabilities
 
 - **Course & Term Management:** Add, edit, and remove course records organized by academic term.
